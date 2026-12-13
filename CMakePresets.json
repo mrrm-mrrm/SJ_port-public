@@ -1,0 +1,159 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-ninja",
+      "hidden": true,
+      "description": "Base: Ninja from the x64 developer prompt (vcvars64.bat), one build tree per preset. Each preset pins its C compiler and, for SDL3, which enables C++ on Windows, the matching C++ compiler, because Strawberry gcc on PATH would otherwise be found.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "msvc-debug",
+      "inherits": "windows-ninja",
+      "displayName": "MSVC debug (replay, trace)",
+      "description": "TA-1.0.1 AD-4 (amended 2026-11-02): cl, Debug, SJPORT_REPLAY and SJPORT_TRACE, no sanitizer.",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "SJPORT_REPLAY": "ON",
+        "SJPORT_TRACE": "ON"
+      }
+    },
+    {
+      "name": "msvc-release",
+      "inherits": "windows-ninja",
+      "displayName": "MSVC release",
+      "description": "TA-1.0.1 AD-4 (amended 2026-12-13): cl, Release, neither replay nor trace; the static C runtime /MT in every binary, so players need no Visual C++ Redistributable.",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded"
+      }
+    },
+    {
+      "name": "clang-cl-asan-ubsan",
+      "inherits": "windows-ninja",
+      "displayName": "clang-cl with ASan and UBSan",
+      "description": "TA-1.0.1 AD-4 (amended 2026-11-02): the one sanitizer build; clang's ASan rejects the debug runtime /MDd.",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreadedDLL",
+        "SJPORT_ASAN": "ON",
+        "SJPORT_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "clangd",
+      "inherits": "windows-ninja",
+      "displayName": "clang-cl compile database for clangd",
+      "description": "TA-1.0.1 AD-4's Ninja preset: writes compile_commands.json, with msvc-debug's options so tools see the debug-only code.",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl",
+        "CMAKE_CXX_COMPILER": "clang-cl",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "SJPORT_REPLAY": "ON",
+        "SJPORT_TRACE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "msvc-debug",
+      "configurePreset": "msvc-debug"
+    },
+    {
+      "name": "msvc-release",
+      "configurePreset": "msvc-release"
+    },
+    {
+      "name": "clang-cl-asan-ubsan",
+      "configurePreset": "clang-cl-asan-ubsan"
+    },
+    {
+      "name": "clangd",
+      "configurePreset": "clangd"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-defaults",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "msvc-debug",
+      "inherits": "test-defaults",
+      "configurePreset": "msvc-debug"
+    },
+    {
+      "name": "msvc-release",
+      "inherits": "test-defaults",
+      "configurePreset": "msvc-release"
+    },
+    {
+      "name": "clang-cl-asan-ubsan",
+      "inherits": "test-defaults",
+      "configurePreset": "clang-cl-asan-ubsan"
+    },
+    {
+      "name": "clangd",
+      "inherits": "test-defaults",
+      "configurePreset": "clangd"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "msvc-debug",
+      "steps": [
+        { "type": "configure", "name": "msvc-debug" },
+        { "type": "build", "name": "msvc-debug" },
+        { "type": "test", "name": "msvc-debug" }
+      ]
+    },
+    {
+      "name": "msvc-release",
+      "steps": [
+        { "type": "configure", "name": "msvc-release" },
+        { "type": "build", "name": "msvc-release" },
+        { "type": "test", "name": "msvc-release" }
+      ]
+    },
+    {
+      "name": "clang-cl-asan-ubsan",
+      "steps": [
+        { "type": "configure", "name": "clang-cl-asan-ubsan" },
+        { "type": "build", "name": "clang-cl-asan-ubsan" },
+        { "type": "test", "name": "clang-cl-asan-ubsan" }
+      ]
+    },
+    {
+      "name": "clangd",
+      "steps": [
+        { "type": "configure", "name": "clangd" },
+        { "type": "build", "name": "clangd" },
+        { "type": "test", "name": "clangd" }
+      ]
+    }
+  ]
+}

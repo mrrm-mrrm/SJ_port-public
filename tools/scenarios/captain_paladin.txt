@@ -1,0 +1,67 @@
+# [DR-1.0.1 #116] C4 oracle sweep (TA-1.0.1.4 §8, AD-12): the title idle until its credits (title_credits:
+# CYBTEXT, then SSITEXT, over NEBULA1, 500 ticks each after 800 idle ticks, then a draw for the next
+# deadline), then captain creation of a female human PALADIN on the clock of the first Sunday of April
+# 1994 (the day daylight saving starts): no alignment screen (lawful good set without asking); elf is
+# pressed on the race screen first, not a race for a paladin. On the sheet SPELLS is pressed: disabled
+# for a paladin below level 9. OK, the story, ESC 5 s after it (as captain_seed). Never P at the title
+# menu.
+# title_after_credits comes 10 s after credits_ssitext (#119, CP_119): one loop of the title sphere (23
+# deltas, 2.5 s) past the original's redraw. Before that loop ends, the sphere's first delta after the
+# credits depends on where in its BIOS tick the menu opened, which the original's computation time sets.
+description SJ title credits and captain creation, sweep #116: the credits, PALADIN/HUMAN/FEMALE; clock 17:30:00 04-03-1994
+exe SJ
+clock 17:30:00 04-03-1994
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark idle at the title until the credits
+run 11s
+shot credits_cybtext
+run 7s
+shot credits_ssitext
+run 10s
+shot title_after_credits
+mark create captain
+key c
+run 3s
+shot warning
+key e
+run 4s
+shot class
+key p
+run 3s
+shot race
+mark elf is not a race for a paladin
+key e
+run 2s
+shot race_elf
+key h
+run 3s
+shot sex
+key f
+run 3s
+shot name
+ctrl x
+type tracer
+key enter
+run 10s
+shot sheet
+mark spells is disabled for a paladin below level 9
+key s
+run 2s
+shot sheet_spells_disabled
+key o
+run 6s
+shot story
+key enter
+run 5s
+shot title_again
+mark escape at the title menu
+key esc
+exit 20s

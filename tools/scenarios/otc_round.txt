@@ -1,0 +1,95 @@
+# [DR-1.0.1 #325] TA-1.0.1.10 §8 (AD-14; C4:AD-12's pattern; CP_325 D-4 to D-7): the sweep's variant otc_round.
+# boarding's start (its header without the collect), then round 1 to its end and round 2's first turns. Every
+# figure the player moves (our officers and the enemy's sailors: OPCREW.CRW's have ai 0) ENDs its turn, except:
+# LORIC BRIGHTSHIELD and GRENDAL TURN the nearest enemy ("NO EFFECT!"), SOPA SWIFTFINGERS HEALs LORIC ("YOU RENDER
+# AID."), SIR AERON HEALs with LAY ON HANDS (Enter: OK). No action of theirs draws, so round 1's order is the
+# initiative's; GRENDAL and TESTER both roll 64 (the qsort's order of equal initiatives, TA §11 Q-2). After SIR
+# AERON every turn ENDs until round 2 is under way; the scenario quits there, before any exec (D-5: no collect).
+# Every key that ends a turn waits 3 s for a waiting figure, 6 s when our squads (ai 1) act before the next one
+# (D-6): an END sent while the computer acts is dropped, and boarding's own 2 s lost one in the traced original;
+# from CREW 0 on, 10 s for his two squads, then 8 s, as the round's end and its squads come between. No list is
+# moved and no arrow is sent. Both runs use this file: the original's --fast recording and the port's replay; any
+# edit, a comment's included, needs a new recording (CP_197 R-6).
+description OTC boarding fight's round 1 to round 2: TURN UNDEAD on the living, HEAL, LAY ON HANDS, the round's end
+exe OTC
+args 6384548 1 1 0
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+run 8s
+shot deck
+key e
+run 6s
+key e
+run 3s
+key e
+run 6s
+shot nory
+key e
+run 3s
+key e
+run 3s
+key e
+run 3s
+key e
+run 6s
+shot moran
+key e
+run 3s
+key e
+run 3s
+key e
+run 3s
+shot loric
+key t
+run 2s
+shot loric_turn
+key 5
+run 3s
+shot sopa
+key h
+run 2s
+shot sopa_heal
+key 5
+run 3s
+shot grog
+key e
+run 3s
+key e
+run 3s
+key e
+run 3s
+shot grendal
+key t
+run 2s
+key 5
+run 3s
+shot tester
+key e
+run 3s
+shot aeron
+key h
+run 2s
+key 5
+run 2s
+shot lay_on_hands
+key enter
+run 3s
+shot crew0
+key e
+run 10s
+shot r1
+key e
+run 8s
+shot r2
+key e
+run 8s
+shot r3
+key e
+run 8s
+shot r4
+key e
+run 8s
+shot r5
+quit

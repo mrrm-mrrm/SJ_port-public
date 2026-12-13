@@ -1,0 +1,137 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern; CP_285 D-5, D-8): the variant port_tavern. SF3 on S3:
+# the course to TORIL and DOCK AT WATERDEEP (port_shopping's keys), the taxes box; the RIX ALE HOUSE's LISTEN FOR
+# RUMOURS (one ESC closes the paged box at any page, avoiding GD:PD-41), LOOK FOR NEW RECRUITS with the hire box
+# left with ESC untouched (TA-1.0.1.9 §4.1: the number offered), INQUIRE ABOUT WORK through the scroll's two
+# pages and the job accepted; the wages, LEAVE ORBIT, the CREW menu's VIEW JOB through its pages, then a SAVE as
+# P722.
+# The fixtures (AD-11: they make the chances certain whatever the stream):
+# - the navigator's bridge level 10, as in p704_buy, so the course error rarely misses TORIL (CP_285 R-1);
+# - Waterdeep's week and month dates set to S3's day 0 (PORT30.ROL comes from S3.SFI's copy on load_game), so
+#   neither update runs: no week_mission_pick draw, no restock, no ten-gold loan;
+# - Waterdeep's rumour and sailor chances 100, which every d100 meets (S3's prestige 0 adds no band; a sailor
+#   chance of 150 or less is not doubled);
+# - the sailor dice 4d1, so the offer is 4 sailors on every run (its four draws still made): 40 + 4 stays within
+#   1.5 x crew_max (60) and the room (80), and the crew files keep their lengths whatever the frames;
+# - the dice's bonus byte, which holds the week's mission, 12: STORY.LIB entry 12 is a port mission whose planet
+#   and port are its tags' (~PA0~, ~NP0~), so only the reward is drawn, four digits on every draw (two pages).
+# No key list sends a keypad key (CP_197 §6 R-3). The closing save brings the crew, the gold and the mission into
+# files (CP_249 D-7's reason); the DISK menu is refused while docked.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 on S3 at Waterdeep: the tavern's rumour, four sailors hired by ESC, a mission offered and accepted; VIEW JOB, a save
+exe SF3
+args 6384548 3
+nam S3
+field S3.PTY trailer.position_level[4] 10
+field S3.SFI fields.ports[3].week_day 0
+field S3.SFI fields.ports[3].month_day 0
+field S3.SFI fields.ports[3].rumors 100
+field S3.SFI fields.ports[3].sailors 100
+field S3.SFI fields.ports[3].sailor_dice.sides 1
+field S3.SFI fields.ports[3].sailor_dice.bonus 12
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* P722.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+until SF3 DGROUP:8B1A != 0 max 60s step 0.5s
+run 3s
+shot orbit
+mark dock
+key w
+run 5s
+shot taxes
+key x
+run 4s
+shot port
+mark tavern
+key a
+run 4s
+shot tavern
+key l
+run 3s
+shot rumour
+key esc
+run 2s
+shot after_rumour
+key n
+run 3s
+shot sailors_offer
+key enter
+run 2s
+shot hire_box
+key esc
+run 3s
+shot hired
+key w
+run 4s
+shot scroll
+key m
+run 2s
+shot scroll_2
+key m
+run 2s
+shot accept_question
+key enter
+run 3s
+shot accepted
+key x
+run 4s
+mark leave port
+key x
+run 3s
+shot wages
+key o
+run 3s
+shot boarded
+key enter
+run 4s
+shot orbit_again
+key l
+run 4s
+shot left_orbit
+mark view job
+key f3
+run 1.5s
+shot crew_menu
+key j
+run 2s
+shot view_job
+key m
+run 2s
+shot view_job_2
+key m
+run 2s
+shot view_job_closed
+key x
+run 2s
+mark save p722
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p722
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

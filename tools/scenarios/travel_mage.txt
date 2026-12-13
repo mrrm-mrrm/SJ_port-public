@@ -1,0 +1,62 @@
+# [DR-1.0.1 #251] TA-1.0.1.8 §8 (C8's oracle sweep; C4:AD-12's pattern): the variant travel_mage. travel_levels
+# (C6's sweep, #170) with one more fixture: the mage MORAN SILVERLEAF (S3.PTY record 3, level 5) 10 experience
+# short of level 6's 40000 (the AD&D 2nd-edition table, SJ:game/characters.md). Docking runs crew_advance_levels
+# (SJ:game/sf3-encounters.md "Levels on docking"): the sailor rises, the pool of 40 gives TESTER 20 (level 6) and
+# each other officer 10, so MORAN rises too ("MORAN SILVERLEAF, GAINS A LEVEL!") and learns level 6's spells
+# (mage_learn_level_spells: one random spell per spell level 0-2, rerolled while spell_is_unlearnable).
+# Which spells and how many hit points are rolls, under the frame-count rule (AD-20, TA-1.0.1 §4.11), as
+# travel_levels' d10s are; the path is not. Then the orbit menu, REPLENISH AIR and LEAVE ORBIT, as travel_levels.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 travel to TORIL with levels gained on docking, a mage among them (travel_levels' fixtures and one), REPLENISH AIR, LEAVE ORBIT
+exe SF3
+args 6384548 3
+nam S3
+field S3.PTY records[0].xp 31980
+field S3.PTY trailer.position_level[4] 10
+field S3.SFI fields.crew[0].xp 4000
+field S3.PTY records[3].xp 39990
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+shot course_toril
+key x
+run 1.5s
+mark spelljam to destination
+key s
+run 3s
+shot spelljamming
+until SF3 DGROUP:8B1A != 0 max 40s step 0.5s
+run 3s
+shot level_crew
+key enter
+run 2s
+shot level_captain
+key enter
+run 2s
+shot level_mage
+key enter
+run 2s
+shot orbit
+mark replenish air
+key r
+run 2s
+shot air_replenished
+mark leave orbit
+key l
+run 4s
+shot left_orbit
+quit

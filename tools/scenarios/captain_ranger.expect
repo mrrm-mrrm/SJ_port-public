@@ -1,0 +1,22 @@
+# [DR-1.0.1 #116] TA-1.0.1.4 AD-12: what the port's captain_ranger run must write, field for field the original's.
+# port_scenario.py checks it with tmp/oracle/captain_ranger/port as the run folder (DIR); ../orig beside it is the
+# original's --fast run of tools/scenarios/captain_ranger.txt (tmp/oracle/captain_ranger/orig). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed files, from SJ:game/title.md's captain_create step 5 against the sandbox (captain's own
+# four: CAPLOG.LOG and DEFAULT.NAM deleted, DEFAULT.CRW and DEFAULT.PTY rewritten with new rolls), and
+# DEFAULT.PIM: a ranger captain's items.
+files CAPLOG.LOG DEFAULT.CRW DEFAULT.NAM DEFAULT.PIM DEFAULT.PTY
+
+# Every collected file present after the run, with no rule line: any field that differs from the original's
+# is unexpected.
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

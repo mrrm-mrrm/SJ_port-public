@@ -1,0 +1,67 @@
+# [DR-1.0.1 #287] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern; CP_285 R-3; CP_287 D-2): SJ_decomp's p704_buy.expect
+# without its `run` line and its two pairs against ../p704_restock, which resolve only in SJ_decomp's traces/p704
+# layout; they are checked from p704_restock's run (tools/scenarios/p704_restock.expect), which --suite runs after
+# this one. Everything below is SJ_decomp's text.
+# P7.04: what a purchase at a store changes, with the port visit around it (scenario p704_buy; the control
+# run p704_restock has the same keys up to the shop's list and buys nothing).
+# python tools/savediff.py check tools/scenarios/p704_buy.expect (after both runs). Fields: GSF.md, ROL.md,
+# CHR.md, ITM.md, LOCATIONS.md "INV"; the rules: sf3-ports.md "The port screen", "The shops".
+# the saves (DEFAULT.NAM, DEFAULT.PTY: save_game_dialog); at the purchase crew_items_write (DEFAULT.PIM) and
+# inv_stock_update (ART/STR6.INV: read-write in place); the port screen's ledger (PORT30.ROL); the captain's
+# log entry, moved from CAPLOG.TMP to CAPLOG.LOG when leaving the port
+files P704BA.* P704BB.* DEFAULT.NAM DEFAULT.PTY DEFAULT.PIM ART/STR6.INV PORT30.ROL CAPLOG.LOG
+
+pair after/P704BA.PTY after/P704BB.PTY
+change records[0].gold 4783 -> 4743                 # -40: the crew's wages 30 + the SHORT SWORD 10 (taxes stay owed)
+same records[*].item_ids[*]                         # shop_buy_items writes default.pim only, not CHARACTER.item_ids
+
+pair after/P704BA.SFI after/P704BB.SFI
+# default.pim: TESTER's first empty slot (7 of 16) gets items.itm record 25 (shop_buy_items)
+change fields.party_items[7].id 0 -> 25
+change fields.party_items[7].name 'not used' -> 'SHORT SWORD'
+change fields.party_items[7].flags 0 -> 1           # bit 0: identified
+change fields.party_items[7].price 0 -> 10
+same fields.party_items[7].quantity                 # 1 piece: quantity x 1 (the empty record's is 1 too)
+change fields.party_items[7].*                      # the rest of the ITEM record 25 (dice, weight, type, ...)
+same fields.party_items[0]*                         # the other slots keep their items
+same fields.party_items[1]*
+same fields.party_items[2]*
+same fields.party_items[3]*
+same fields.party_items[4]*
+same fields.party_items[5]*
+same fields.party_items[6]*
+# PORT30.ROL (Waterdeep): its first visit of the game runs the weekly and the monthly update (stored dates in the
+# future), then taxes_assess
+change fields.ports[3].week_day 56 -> 0             # the weekly update's date (OVL06:0945)
+change fields.ports[3].cargo_jobs 70 -> 90          # reset from base[0]
+allow fields.ports[3].sailor_dice.bonus             # the week's mission (week_mission_pick: a random pick, may repeat)
+change fields.ports[3].month_day 56 -> 0            # the monthly update's date
+change fields.ports[3].loan 0 -> 10                 # 10 % of the loan, at least 10: the "loan of 10" quirk
+change fields.ports[3].loan_months +1
+change fields.ports[3].taxes_owed 0 -> 806          # this visit's taxes: 200 + 6 x 40 tons + 366, not paid
+same fields.ports[0]*
+same fields.ports[1]*
+same fields.ports[2]*
+same fields.ports[4]*
+same fields.ports[5]*
+change fields.caplog '' -> '1st of JAN, 1992: DOCKED AT TORIL.\n'
+
+pair after/P704BA.GSF after/P704BB.GSF
+noise save view
+# the course to TORIL and the spelljam (as in "travel"): the ship was in Toril's system square already
+change fields.dgroup.route[*].sys_x 0 -> 1068
+change fields.dgroup.route[*].sys_y 0 -> -704
+change fields.game.course_to_planet 0 -> 1
+change fields.dgroup.jam_mode 0 -> 1
+change fields.dgroup.ship_obj.pos.cell_y
+change fields.dgroup.ship_obj.heading
+allow fields.dgroup.course_last_dist
+allow fields.nav_blink_tick                         # the navigation map's marker blink
+allow fields.game.fire_arc                          # the combat arcs, computed every frame
+# docking and the port
+change fields.dgroup.dock_planet 0 -> 2             # TORIL
+change fields.dgroup.dock_port_slot 0 -> 3          # Waterdeep's .rol index (port_slot_index)
+same fields.dgroup.week_updated                     # set by the weekly update on docking, cleared by the shop's inv_restock
+same fields.dgroup.day                              # minutes only: no air counted, no wages day
+same fields.game.ship.air
+same fields.game.wages_day

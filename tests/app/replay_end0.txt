@@ -1,0 +1,4 @@
+# [DR-1.0.1 #46] app.replay_end_zero: end at tick 0, before the first entry (coding plan CP_46 §4).
+start SJ
+at 0 shot s0
+end 0

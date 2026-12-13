@@ -1,0 +1,28 @@
+# Secrets
+.env
+
+# Claude Code per-user local settings
+.claude/settings.local.json
+
+# Build output (stack decided later; keep common names)
+build/
+out/
+cmake-build-*/
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+
+# Logs and scratch
+logs/
+*.log
+tmp/
+
+# Python tooling caches
+__pycache__/
+*.pyc
+
+# clangd: compilation database copied from the build tree, and its index
+/compile_commands.json
+.cache/

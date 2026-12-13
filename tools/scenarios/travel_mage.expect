@@ -1,0 +1,27 @@
+# [DR-1.0.1 #251] TA-1.0.1.8 §8 (C4:AD-12's pattern, laid out as travel_levels.expect): what the port's
+# travel_mage run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/travel_mage/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/travel_mage.txt, recorded in C8's sweep batch (T-7.1). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed files, travel_levels': load_game rewrites DEFAULT.CRW from the fixture's S3.SFI; on docking
+# crew_advance_levels rewrites DEFAULT.CRW (the sailor's level) and DEFAULT.PTY (TESTER's level 6 and here also
+# MORAN SILVERLEAF's, with level 6's spells in his spellbook), and crew_heal_travel_days DEFAULT.CRW again
+# (SJ:game/sf3-encounters.md "Levels on docking"). REPLENISH AIR changes the game block only.
+files DEFAULT.CRW DEFAULT.PTY
+
+# Every collected file present after the run, with no rule line: any field that differs from the original's
+# is unexpected. The two rewritten files carry the level-ups' rolls (hp_max, MORAN's spells), which the
+# driver's frame-count rule settles where the frames runs show them moving (TA-1.0.1 §4.11).
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

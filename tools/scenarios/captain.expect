@@ -1,0 +1,21 @@
+# [DR-1.0.1 #109] TA-1.0.1.4 AD-12: what the port's captain run must write, field for field the original's.
+# port_scenario.py checks it with tmp/oracle/captain/port as the run folder (DIR); ../orig beside it is the
+# original's --fast run of tools/scenarios/captain.txt (tmp/oracle/captain/orig). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed files are the original's own (traces/p701/captain/meta.json's sandbox.changes): captain_create
+# deletes CAPLOG.LOG and DEFAULT.NAM and rewrites DEFAULT.CRW and DEFAULT.PTY.
+files CAPLOG.LOG DEFAULT.CRW DEFAULT.NAM DEFAULT.PTY
+
+# Every collected file present after the run, with no rule line: any field that differs from the original's
+# is unexpected. The files carry the run's 1,653 draws (the captain's, officers' and sailors' rolls).
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

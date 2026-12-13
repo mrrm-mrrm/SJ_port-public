@@ -1,0 +1,56 @@
+# [DR-1.0.1 #170] C6 oracle sweep (TA-1.0.1.6 §8): travel's start (SF3 at start mode 3 on the save S3: TESTER
+# in wildspace near Toril), then the NAVIGATE menu without a course and the map's four scales
+# (SJ:game/sf3-navigation.md "Navigation"): SPELLJAM TO DESTINATION without a course ("BUT SIR, YOU HAVEN'T
+# CHOSEN A DESTINATION."); NAVIGATE, which opens on INNER PLANETS (within 2200 of the sun); OUTER PLANETS and
+# SET NEW COURSE (CHANDOS, the first outer planet); SYSTEM and SET NEW COURSE (GLYTH); POINTS OF INTEREST,
+# of which S3 has none ("YOU HAVEN'T FOUND ANY YET!" with OK: Enter); EXIT THIS MENU, which sets the course
+# to GLYTH again with a new navigation error; EXIT NAVIGATION MENU: the bow view with the destination. No
+# spelljamming: a jam to an outer planet takes days, and each day rolls an encounter (C8).
+description SF3 navigation map: no destination, the scales INNER, OUTER, SYSTEM, POINTS, a course to GLYTH
+exe SF3
+args 6384548 3
+nam S3
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+shot nav_menu
+mark no destination
+key s
+run 1.5s
+shot no_destination
+mark the map
+key n
+run 2s
+shot map_inner
+key o
+run 1.5s
+shot map_outer
+key n
+run 1s
+shot outer_chandos
+key s
+run 1.5s
+shot map_system
+key n
+run 1s
+shot system_glyth
+key p
+run 1.5s
+shot map_points
+key enter
+run 1.5s
+shot points_closed
+mark course to glyth
+key x
+run 1.5s
+shot course_glyth
+key x
+run 1.5s
+shot destination_glyth
+quit

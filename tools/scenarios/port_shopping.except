@@ -1,0 +1,11 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §4.12 (as TA-1.0.1.6 §4.9's travel.except): the game-layer functions of the traced
+# port_shopping that the port has no counterpart for, left out of port_scenario.py's functions comparison
+# (--except): the original's main (sf3_main is the port's entry for it) and the list module's functions the
+# traced run lists (C2:AD-14); it never runs list_find_name. list_name_strip_count also starts with list_ but is
+# C9's own shop function, which the port has, so it is compared like any other.
+main
+sf3_main
+list_init
+list_insert
+list_is_last
+list_remove

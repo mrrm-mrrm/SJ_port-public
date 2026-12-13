@@ -1,0 +1,49 @@
+# [DR-1.0.1 #197] C7's oracle sweep, variant V-3 (TA-1.0.1.7 §8 as amended; CP_197 §2): the file requester in
+# LOAD A SAVED GAME on S3, started as travel: "FILE NOT FOUND" for P799, then S6 typed into FILE and loaded (its
+# .SFI differs from S3's in PORT30.ROL, DEFAULT.PIM and CAPLOG.LOG). S6 is typed, not chosen with the arrows:
+# inside the requester they are keypad keys, which Num Lock turns into digits (CP_197 §2 D-3). Both runs use
+# this file: the original's --fast recording and the port's replay.
+description SF3 LOAD requester: FILE NOT FOUND, then S6 typed and loaded
+exe SF3
+args 6384548 3
+nam S3
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark load requester
+key f1
+run 1.5s
+key l
+run 3s
+# under LOAD's paused timer the original may hold a key for up to about 5 s (GD:PD-74): 7 s before each shot
+mark FILE NOT FOUND
+key f
+run 1s
+ctrl x
+type p799
+run 1s
+key enter
+run 1s
+key o
+run 7s
+shot not_found
+key enter
+run 7s
+shot not_found_closed
+mark S6 typed
+key f
+run 1s
+ctrl x
+type s6
+run 1s
+key enter
+run 7s
+shot s6_typed
+mark load S6
+key o
+run 8s
+shot loaded_s6
+quit

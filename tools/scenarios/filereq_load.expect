@@ -1,0 +1,25 @@
+# [DR-1.0.1 #197] TA-1.0.1.7 §8 as amended (CP_197 §2 V-3, D-6): what the port's filereq_load run must leave,
+# field for field the original's. port_scenario.py checks it with tmp/oracle/filereq_load/port as the run folder
+# (DIR); ../orig beside it is the original's --fast run of tools/scenarios/filereq_load.txt. No `run` line:
+# SJ_decomp's `savediff.py check --all` never reads this folder.
+# The changed files: load_game splits S6.SFI back into the state files (SJ:formats/GSF.md "Saving and loading"),
+# each written; the sandbox holds S3's copies (travel's recording changes none), and `save.py --diff S6.SFI
+# S3.SFI` finds S6's differ in ports[3] (PORT30.ROL), party_items[0] (DEFAULT.PIM) and caplog (CAPLOG.LOG).
+# OPCREW.CRW is not written (S6's count is 0) and the load writes no DEFAULT.PTY or DEFAULT.NAM.
+files CAPLOG.LOG DEFAULT.PIM PORT30.ROL
+
+# Every collected file present after the run, with no rule line: any field that differs from the original's
+# is unexpected. The pairs are load_game's comparison in context on a save whose state files differ.
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

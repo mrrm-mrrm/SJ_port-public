@@ -1,0 +1,25 @@
+# [DR-1.0.1 #170] TA-1.0.1.6 §8, §4.9 (C4:AD-12's pattern): what the port's play run must leave, field for
+# field the original's. port_scenario.py checks it with tmp/oracle/play/port as the run folder (DIR); ../orig
+# beside it is the original's --fast run of tools/scenarios/play.txt (tmp/oracle/play/orig). No `run` line:
+# SJ_decomp's `savediff.py check --all` never reads this folder.
+# The changed files: none, as in the traced original (traces/p701/play/meta.json's sandbox.changes is
+# empty): SJ's PLAY GAME writes nothing, and SF3's load_game rewrites the state files from S3.SFI with the
+# bytes the sandbox holds already (its current game is S7, S3 loaded and saved). The --fast recording's
+# sandbox.changes confirms it.
+files
+
+# Every collected file present after the run, with no rule line: any field that differs from the original's
+# is unexpected. The pairs are load_game's first comparison in context (#134 R-1).
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

@@ -1,0 +1,60 @@
+# [DR-1.0.1 #170] C6 oracle sweep (TA-1.0.1.6 §8): travel with p704_travel's three fixtures, then REPLENISH
+# AIR in orbit. SF3 at start mode 3 on S3 with TESTER's experience 20 short of level 6, one sailor's at level
+# 3's 4000 and the navigator's bridge level 10, so that the navigation error leaves the course on TORIL in 94
+# of 100 rolls whatever the draws before it (SJ:game/sf3-navigation.md "A course"; CP_170 DR-4); travel's
+# steps to TORIL's orbit (a course in TORIL's own system square, so the autopilot needs no alignment).
+# Docking runs crew_advance_levels (SJ:game/sf3-encounters.md "Levels on docking"): the sailor rises ("1 CREW
+# GAIN A LEVEL."), 1 % of his experience goes to a pool, half of it to TESTER, who rises to level 6 ("TESTER,
+# YOU GAIN A LEVEL!"), a message box each (Enter); then crew_heal_travel_days and the orbit menu (WATERDEEP,
+# REPLENISH AIR, LEAVE ORBIT: "In orbit"). REPLENISH AIR (R), then LEAVE ORBIT (L). p704_travel's own trip,
+# a fast travel to COLIAR, jams out of TORIL's square and reaches course_align_to_waypoint, C8's (CP_170 DR-3).
+description SF3 travel to TORIL with levels gained on docking (p704_travel's fixtures), REPLENISH AIR, LEAVE ORBIT
+exe SF3
+args 6384548 3
+nam S3
+field S3.PTY records[0].xp 31980
+field S3.PTY trailer.position_level[4] 10
+field S3.SFI fields.crew[0].xp 4000
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+shot course_toril
+key x
+run 1.5s
+mark spelljam to destination
+key s
+run 3s
+shot spelljamming
+# docking at the planet (g_docking, DGROUP:8B1A) runs crew_advance_levels, then the orbit menu
+until SF3 DGROUP:8B1A != 0 max 40s step 0.5s
+run 3s
+shot level_crew
+key enter
+run 2s
+shot level_captain
+key enter
+run 2s
+shot orbit
+mark replenish air
+key r
+run 2s
+shot air_replenished
+mark leave orbit
+key l
+run 4s
+shot left_orbit
+quit

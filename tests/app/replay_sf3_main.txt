@@ -1,0 +1,24 @@
+# [DR-1.0.1 #108] app.sjport_reaches_sf3_main (TA-1.0.1.4 AD-13; coding plan CP_108 D-7): the real
+# sjport from SJ's entry, with the original's --fast schedule of cp_esc (Space in the intro, Space
+# twice in the title sequence, P at the title menu); with DEFAULT.PTY in the current game PLAY
+# GAME starts SF3 at once (GD:PD-8), whose stub ends the run with its fatal.
+# [DR-1.0.1 #164] TA-1.0.1.6 §8's second form (coding plan CP_164 D-6): PLAY GAME's path reaches
+# no stub, so SF3 runs to the bow view on the last save, 72 ticks after the switch at 174 (cp_esc's
+# distance from its switch to its bow_view), and Ctrl+Shift+Esc, the window close's exit
+# (TA-1.0.1.1 §4.2), ends the run with exit 2 two ticks later.
+start SJ
+clock 08:00:00 06-01-1993
+at 55 keydown 39
+at 57 keyup 39
+at 98 keydown 39
+at 100 keyup 39
+at 141 keydown 39
+at 143 keyup 39
+at 157 shot title_menu
+at 157 keydown 19
+at 159 keyup 19
+at 246 shot bow_view
+at 248 keydown 1D
+at 248 keydown 2A
+at 248 key 01
+end 459

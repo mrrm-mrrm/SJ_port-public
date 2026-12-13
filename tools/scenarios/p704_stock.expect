@@ -1,0 +1,39 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §4.12 (C4:AD-12's pattern; CP_285 D-3): the port's p704_stock expectation. Both
+# files are SJ_decomp's (tools/scenarios/p704_stock.txt beside this file is its copy byte for byte, so the
+# recording traces/p704/p704_stock still matches its script_sha256) but these lines: no `run` line
+# (port_scenario.py checks this file with tmp/oracle/p704_stock/port as the run folder; SJ_decomp's
+# `savediff.py check --all` never reads this folder); `files` gains ART/STR6.INV; and the STR6.INV pair takes
+# GD:PD-46's line: the port lowers line 1, the line bought, 4 -> 3 (the original lowers line 0, which stays 0).
+# SJ_decomp's `same fields.lines[1].count` and `same fields.lines[*]*` go: a `same` wins over a `change` in
+# savediff.check_pair, so any other changed STR6.INV field is still unexpected. The comments below are
+# SJ_decomp's, about the original's run.
+#
+# P7.04 lead: the stock-update quirk (LOCATIONS.md "Quirks"), scenario p704_stock;
+# python tools/savediff.py check tools/scenarios/p704_stock.expect.
+# CAPLOG.TMP: the docking's open log entry (the run quits in the port); PORT30.ROL: load_game's copy from the
+# fixture's S3.SFI (the port screen writes the ledger only when leaving the port); ART/STR6.INV unchanged
+# DEFAULT.PTY: docking's crew_advance_levels writes g_party, which holds the fixture's navigator level
+files DEFAULT.PIM PORT30.ROL CAPLOG.TMP DEFAULT.PTY ART/STR6.INV
+
+pair before/ART/STR6.INV after/ART/STR6.INV
+# shop_buy listed line 1 first (line 0's count is 0) and TESTER bought it, but inv_stock_update lowered the
+# file's line 0 (0 stays 0): the bought line keeps its count, the file is unchanged
+same fields.lines[0].count
+change fields.lines[1].count 4 -> 3                # GD:PD-46: the line bought
+
+pair before/DEFAULT.PIM after/DEFAULT.PIM
+change records[7].id 0 -> 8                         # BROAD SWORD: what was bought, line 1's item
+change records[7].name 'not used' -> 'BROAD SWORD'
+change records[7].*                                 # the rest of items.itm record 8
+same records[0]*
+same records[1]*
+same records[2]*
+same records[3]*
+same records[4]*
+same records[5]*
+same records[6]*
+
+pair before/PORT30.ROL after/PORT30.ROL
+# no weekly or monthly update (the fixture's dates are today's): only load_game's copy of the fixture
+change fields.week_day 56 -> 0
+change fields.month_day 56 -> 0

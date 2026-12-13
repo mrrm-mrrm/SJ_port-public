@@ -1,0 +1,55 @@
+# [DR-1.0.1 #116] C4 oracle sweep (TA-1.0.1.4 §8, AD-12): captain creation of a female true-neutral
+# halfling THIEF named "ann bonny 2" (a space and a digit through brand_strupr) on a clock in 2000 (a
+# leap year divisible by 100). A neutral captain makes captain_create roll the officers' alignments
+# (crew_alignment_roll; its paladin becomes a fighter). Lawful good is pressed on the alignment screen
+# first: not an alignment for a thief. The sheet (OK), the story, ESC 5 s after it (as captain_seed).
+# Never P at the title menu.
+description SJ captain creation, sweep #116: THIEF/TN/HALFLING/FEMALE "ANN BONNY 2"; clock 03:03:03 03-15-2000
+exe SJ
+clock 03:03:03 03-15-2000
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark create captain
+key c
+run 3s
+shot warning
+key e
+run 4s
+shot class
+key t
+run 3s
+shot alignment
+mark lawful good is not an alignment for a thief
+key 1
+run 2s
+shot alignment_lg
+key 5
+run 3s
+shot race
+key a
+run 3s
+shot sex
+key f
+run 3s
+shot name
+ctrl x
+type ann bonny 2
+key enter
+run 10s
+shot sheet
+key o
+run 6s
+shot story
+key enter
+run 5s
+shot title_again
+mark escape at the title menu
+key esc
+exit 20s

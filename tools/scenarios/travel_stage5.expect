@@ -1,0 +1,25 @@
+# [DR-1.0.1 #170] TA-1.0.1.6 §8, §4.9 (C4:AD-12's pattern): what the port's travel_stage5 run must leave, field for
+# field the original's. port_scenario.py checks it with tmp/oracle/travel_stage5/port as the run folder (DIR); ../orig
+# beside it is the original's --fast run of tools/scenarios/travel_stage5.txt (tmp/oracle/travel_stage5/orig). No `run` line:
+# SJ_decomp's `savediff.py check --all` never reads this folder.
+# The changed files: load_game rewrites DEFAULT.PIM from the fixture's S3.SFI (the captain's eighth item
+# slot holds item 125; SJ:formats/GSF.md: the .SFI's state files). The fixtures on S3.GSF and S3.PTY stay in
+# memory: no docking (no party_write) and no save follow. The --fast recording's sandbox.changes
+# confirms it.
+files DEFAULT.PIM
+
+# Every collected file present after the run, with no rule line: any field that differs from the original's
+# is unexpected.
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

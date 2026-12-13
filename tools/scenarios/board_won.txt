@@ -1,0 +1,98 @@
+# [DR-1.0.1 #380] TA-1.0.1.12 §8 (Scenarios; C4:AD-12's pattern; CP_380 §2 D-1 to D-5): the sweep's variant board_won,
+# a boarding won on deck, for the one song no recording starts. When a round ends with no able enemy figure,
+# combat_figures_recount turns the fight into the walk and plays song 7 (ST8, 433 ticks, once); once it has ended,
+# the tick handler plays g_combat_song, now 0 (ST1), in the walk (SJ:formats/XMI.md#Which song plays where;
+# SJ:game/otc-fight.md, combat_figures_recount).
+# boarding's start with board_withdraw's clock, a minute past the default, so our squads act first and shoot at the
+# enemy's one living sailor, CREW 0. He has 1 hit point, so the first hit kills him, and creature_bits 200h (undead),
+# so his death is sound 17 (17.VOC), which no other recording plays; the undead branch draws as a living one does.
+# His other 29 are dead at -20, below the -15 where a round's end would bleed them. Of our officers only TESTER,
+# figure 0, lives (the other nine at -20), so he is the one figure the player moves, and the walker is his.
+# Our first sailor, CREW 0, is asleep (condition 0Ah), so his squad, figure 10 on S1C0.IPC's record 11 (24, 6), ends
+# its turn "INCAPACITATED" (ai_turn, state 0): from that cell the door search of a figure with no enemy left reads
+# the rows above DNG0's cells before any door, GD:PD-93's case, and the original walked elsewhere there (CP_380 F-1).
+# E is sent every 4 s from 8 s to 44 s: each one either ENDs TESTER's turn, is dropped while the computer acts
+# (CP_325 D-6) or does nothing in the walk, whose panel has no E, so the round ends at any frame pace. The walk
+# panel (g_combat_phase 32h) with song 7, then song 0; the scenario quits in the walk. Both runs use this file:
+# the original's --fast recording and the port's replay; any edit, a comment's included, needs a new recording
+# (CP_197 R-6).
+description OTC boarding fight won: the last enemy (undead) shot dead, TESTER ENDs, the walk with songs 7 and 0
+exe OTC
+args 6384548 1 1 0
+clock 08:01:00 06-01-1993
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+field DEFAULT.PTY records[1].hp -20
+field DEFAULT.PTY records[2].hp -20
+field DEFAULT.PTY records[3].hp -20
+field DEFAULT.PTY records[4].hp -20
+field DEFAULT.PTY records[5].hp -20
+field DEFAULT.PTY records[6].hp -20
+field DEFAULT.PTY records[7].hp -20
+field DEFAULT.PTY records[8].hp -20
+field DEFAULT.PTY records[9].hp -20
+field DEFAULT.CRW records[0].conditions[0].code 10
+field DEFAULT.CRW records[0].conditions[0].duration 99
+field OPCREW.CRW records[0].hp 1
+field OPCREW.CRW records[0].creature_bits 512
+field OPCREW.CRW records[1].hp -20
+field OPCREW.CRW records[2].hp -20
+field OPCREW.CRW records[3].hp -20
+field OPCREW.CRW records[4].hp -20
+field OPCREW.CRW records[5].hp -20
+field OPCREW.CRW records[6].hp -20
+field OPCREW.CRW records[7].hp -20
+field OPCREW.CRW records[8].hp -20
+field OPCREW.CRW records[9].hp -20
+field OPCREW.CRW records[10].hp -20
+field OPCREW.CRW records[11].hp -20
+field OPCREW.CRW records[12].hp -20
+field OPCREW.CRW records[13].hp -20
+field OPCREW.CRW records[14].hp -20
+field OPCREW.CRW records[15].hp -20
+field OPCREW.CRW records[16].hp -20
+field OPCREW.CRW records[17].hp -20
+field OPCREW.CRW records[18].hp -20
+field OPCREW.CRW records[19].hp -20
+field OPCREW.CRW records[20].hp -20
+field OPCREW.CRW records[21].hp -20
+field OPCREW.CRW records[22].hp -20
+field OPCREW.CRW records[23].hp -20
+field OPCREW.CRW records[24].hp -20
+field OPCREW.CRW records[25].hp -20
+field OPCREW.CRW records[26].hp -20
+field OPCREW.CRW records[27].hp -20
+field OPCREW.CRW records[28].hp -20
+field OPCREW.CRW records[29].hp -20
+run 8s
+mark end turn
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+key e
+run 4s
+# the walk panel (g_combat_phase, OTC DGROUP:3D11, 32h) and song 7
+until OTC DGROUP:3D11 == 0x32 max 30s step 0.25s
+run 1s
+shot won
+# song 7's 433 ticks end, and the tick handler plays song 0
+run 6s
+shot walk
+quit

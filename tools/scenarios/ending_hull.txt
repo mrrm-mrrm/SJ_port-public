@@ -1,0 +1,31 @@
+# [DR-1.0.1 #348] TA-1.0.1.11 §4.8, §8, AD-14, AD-15 (C4:AD-12's pattern): the variant ending_hull, one ending in
+# context (GD:FL-7, GD:AC-6) without a fight to lose. SF3 on the save S3 with the ship's hull set to 0 by the field
+# line: SF3 finds the ship lost once the game runs, and game_over shows the ending's picture, DEFSF's text scrolled
+# over the nebula, then execs SJ, which starts as if run from DOS (SJ:platform/exec-chain.md#Back to SJ): its
+# opening, then the title. The shots: two inside the ending's scroll, then SJ's title once its menu
+# is open (captain.txt's until on title_menu_tick's count, SJ DGROUP:2C84). Pictures only (TA-1.0.1.11 §4.8): no
+# collect, no .expect and no .except. Both runs use this file: the original's --fast recording and the port's
+# replay; any edit, a comment's included, needs a new recording (CP_197 R-6).
+# [DR-1.0.1 #350] CP_350 §2 D-2: SJ's opening is skipped with captain.txt's three Spaces. Unskipped, intro's
+# recording reaches the count 41 s after SJ's start, past the 40 s the until waited.
+description SF3 on S3 with the hull at 0: the ending's picture and scroll (game_over), the exec of SJ, SJ's title
+exe SF3
+args 6384548 3
+nam S3
+field S3.GSF fields.game.ship.hull 0
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 5s
+shot ending
+run 10s
+shot ending_scroll
+until-exe SJ max 120s step 0.5s
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+quit

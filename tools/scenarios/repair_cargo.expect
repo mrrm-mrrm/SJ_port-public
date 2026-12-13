@@ -1,0 +1,26 @@
+# [DR-1.0.1 #251] TA-1.0.1.8 §8 (C4:AD-12's pattern, laid out as save_load.expect): what the port's
+# repair_cargo run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/repair_cargo/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/repair_cargo.txt, recorded in C8's sweep batch (T-7.1). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed file: each REPAIRS saves DEFAULT.CRG without the planks it used, and CARGO STATUS saves it again
+# on leaving, with SPLIT's and DROP's rows (SJ:game/sf3-crew.md "REPAIR", "Cargo status"). The run ends inside
+# the SHIP menu with no save (CP_251 F-3), so the hull and the day stay in memory; SPECIFICATIONS FOR VESSEL
+# shows the hull.
+files DEFAULT.CRG
+
+# Every collected file present after the run: the thirteen the four C6 globs collect from the sandbox. On each,
+# any field that differs from the original's is unexpected.
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

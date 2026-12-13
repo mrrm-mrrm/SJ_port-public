@@ -1,0 +1,68 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern, laid out as crew_screens.expect): what the port's
+# port_yard run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/port_yard/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/port_yard.txt, recorded in C9's sweep batch (T-8.1). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed files (CP_285 P-4): PORT30.ROL as in port_town; CAPLOG.LOG the docking's line; the shipyard's
+# purchase lowers ART/DRY4.INV and the warehouse's sale restocks ART/WRH4.INV; the sale and the job rewrite the
+# hold (DEFAULT.CRG); the gold is the party's (DEFAULT.PTY); SAVE CURRENT GAME as P721 writes the save's three
+# files (the hull, the slot, the name and the job among them) and DEFAULT.NAM.
+# The drawn amounts (the weapon slot's x and y, the cargo job) depend on the stream's place after the travel, so
+# they fall under the driver's frame-count rule (TA-1.0.1.9 §7; TA-1.0.1 §4.11, AD-26). The predictions are
+# confirmed or corrected by the recording (CP_285 R-2).
+# [DR-1.0.1 #287] Corrected by C9's sweep (CP_287 §7 F-2, F-3): GD:PD-49's slot template on the bought MEDIUM
+# BALLISTA (slot 3) and the gunners it takes, and the job line's catalogue fields, which follow its drawn id.
+files ART/DRY4.INV ART/WRH4.INV CAPLOG.LOG DEFAULT.CRG DEFAULT.NAM DEFAULT.PTY P721.GSF P721.PTY P721.SFI PORT30.ROL
+
+# Every collected file present after the run: the thirteen the four C6 globs collect from the sandbox,
+# the shipyard's and the warehouse's two stock files and
+# the save P721's three. Three pairs take rules;
+# on the other fifteen any field that differs from the original's is unexpected.
+# [DR-1.0.1 #287] Now seven pairs take rules (DEFAULT.CRG, DEFAULT.PTY, P721.PTY and P721.SFI too); on the other
+# eleven any field that differs from the original's is unexpected.
+# The job's line is cargo_job_generate's draw of a CARGO.CRG record 1-55 (SJ:game/sf3-ports.md "Cargo jobs"):
+# its id, item and amount stay under the frame-count rule; its other fields are the drawn id's catalogue record
+# (the original's LIGHT BALLISTA, record 51; the port's SPEAR, record 26), which the frames runs' crated draws do
+# not always tell apart.
+pair ../orig/after/ART/DRY4.INV after/ART/DRY4.INV
+change fields.lines[8].count 6 -> 5  # GD:PD-46: the port lowers the line bought; the original lowers line 0, which stays 0
+pair ../orig/after/ART/WRH4.INV after/ART/WRH4.INV
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+allow records[2].quantity  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow records[2].price  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow records[2].port_percent[*]  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow records[2].name*  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow records[2].container*  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow records[2].kind  # the job's line: the drawn id's CARGO.CRG record (#287)
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+allow fields.name_tail  # GD:PD-13: the port's record ends at the name; the original's bytes after it are leftovers
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+change header.gunners 4 -> 7  # GD:PD-49: ship_weapon_install adds the slot's crew, SHIPW.SWD record 0's 3 (#287)
+change header.spare_crew 18 -> 15  # GD:PD-49: the 3 gunners come from the spare crew (#287)
+pair ../orig/after/P721.GSF after/P721.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+change fields.game.ship.slots[3].crew 0 -> 3  # GD:PD-49: SHIPW.SWD record 0's; the original keeps the fresh slot's (#287)
+change fields.game.ship.slots[3].unknown_b 0 -> 20  # GD:PD-49: SHIPW.SWD record 0's (#287)
+change fields.game.ship.slots[3].unknown_d 196 -> 131  # GD:PD-49: SHIPW.SWD record 0's; the original's is stale (#287)
+pair ../orig/after/P721.PTY after/P721.PTY
+change header.gunners 4 -> 7  # GD:PD-49: ship_weapon_install adds the slot's crew, SHIPW.SWD record 0's 3 (#287)
+change header.spare_crew 18 -> 15  # GD:PD-49: the 3 gunners come from the spare crew (#287)
+pair ../orig/after/P721.SFI after/P721.SFI
+allow fields.cargo[2].quantity  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow fields.cargo[2].price  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow fields.cargo[2].port_percent[*]  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow fields.cargo[2].name*  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow fields.cargo[2].container*  # the job's line: the drawn id's CARGO.CRG record (#287)
+allow fields.cargo[2].kind  # the job's line: the drawn id's CARGO.CRG record (#287)
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

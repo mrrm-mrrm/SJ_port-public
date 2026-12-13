@@ -1,0 +1,199 @@
+# [DR-1.0.1 #287] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern; CP_287 D-3): the sweep's variant port_refit. SF3 on S3:
+# the course to TORIL and DOCK AT WATERDEEP (port_shopping's keys), the taxes box; the COUNCIL OF LORDS' COLLECT
+# REWARD for a port mission the docking completed, and SEEK AUDIENCE WITH GOVERNOR without an invitation; the
+# WATERDEEP SHIPPING DEPOT's DROP OFF CARGO of a cargo job to Waterdeep; ALDUR'S QUALITY WEAPONS' SELL of TESTER's
+# first listed item (the SHORT SWORD); the HARBORMASTER's SELL of our hull, BUY of the first listed hull (a GALLEON),
+# MODIFY SHIP'S HULL's STRONGER MATERIALS in METAL and REPAIR SHIP'S ARMAMENT by ALL; the wages, LEAVE ORBIT, then
+# a SAVE as P723.
+# The fixtures (AD-11: they make every branch certain whatever the stream):
+# - the navigator's bridge level 10, as in p704_buy, so the course error rarely misses TORIL (CP_285 R-1);
+# - Waterdeep's week and month dates set to S3's day 0 (PORT30.ROL comes from S3.SFI's copy on load_game), so
+#   neither update runs: no restock (the shipyard lists the file's counts), no ten-gold loan, no week_mission_pick
+#   draw before the reward's;
+# - TESTER's gold 300000, for the GALLEON (50000) and the rebuild (S3's tonnage 40 x 5000);
+# - slot 0's LIGHT CATAPULT damaged (charges 0): the one row REPAIR SHIP'S ARMAMENT lists;
+# - a cargo job to TORIL's port (planet 2, button 0) of 4000 pounds of ELM, which S3's hold holds whole, for a
+#   fee of 1000: nothing is missing, so the delivery draws nothing;
+# - a port mission at TORIL's port (flags 0A3h, a type 0's; active 13, STORY.LIB entry 12), reward 3000, paid
+#   there: docking completes it (mission_port_check) and the hall pays it;
+# - the shipyard's MAJOR HELM (ART/DRY4.INV line 1) at 0, so the first listed BUY line is line 2's GALLEON, which
+#   our hull's sale restocks (S3's ship type 1: record 186 in both programs); line 0 is already 0 (GD:PD-46 in
+#   play).
+# No key list sends a keypad key (CP_197 §6 R-3): the lists are taken at their first row. The closing save
+# brings the ship, the job, the mission and the gold into files (CP_249 D-7's reason); the DISK menu is refused
+# while docked.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 on S3 at Waterdeep: a port mission's reward, the governor, a cargo job delivered, an item sold; the hull sold and a GALLEON bought, rebuilt in METAL, the armament repaired; a save
+exe SF3
+args 6384548 3
+nam S3
+field S3.PTY trailer.position_level[4] 10
+field S3.PTY records[0].gold 300000
+field S3.GSF fields.game.weapons[0].charges 0
+field S3.GSF fields.game.cargo_job_active 1
+field S3.GSF fields.game.cargo_job_planet 2
+field S3.GSF fields.game.cargo_job_fee 1000
+field S3.GSF fields.game.cargo_job_cargo_ids[0] 138
+field S3.GSF fields.game.cargo_job_amounts[0] 4000
+field S3.GSF fields.game.mission_active 13
+field S3.GSF fields.game.mission_flags 163
+field S3.GSF fields.game.mission_planet 2
+field S3.GSF fields.game.mission_reward 3000
+field S3.GSF fields.game.mission_pay_planet 2
+field S3.SFI fields.ports[3].week_day 0
+field S3.SFI fields.ports[3].month_day 0
+field ART/DRY4.INV fields.lines[1].count 0
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* ART/DRY4.INV ART/STR6.INV P723.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+until SF3 DGROUP:8B1A != 0 max 60s step 0.5s
+run 3s
+shot orbit
+mark dock
+key w
+run 5s
+shot taxes
+key x
+run 4s
+shot port
+mark hall
+key l
+run 4s
+shot hall
+key r
+run 2s
+shot reward
+key enter
+run 2s
+key s
+run 2s
+shot no_invitation
+key enter
+run 2s
+key x
+run 4s
+mark warehouse
+key d
+run 4s
+shot warehouse
+key d
+run 2s
+shot delivered
+key enter
+run 2s
+key x
+run 4s
+mark store
+key w
+run 4s
+shot store
+key s
+run 3s
+shot seller
+key o
+run 4s
+shot sell_list
+key a
+run 1.5s
+shot sell_marked
+key o
+run 4s
+shot sold
+key x
+run 4s
+mark shipyard
+key h
+run 4s
+shot shipyard
+key s
+run 4s
+shot hull_list
+key a
+run 1.5s
+shot hull_marked
+key o
+run 4s
+shot hull_sold
+key b
+run 4s
+shot buy_list
+key a
+run 1.5s
+shot buy_added
+key o
+run 4s
+shot hull_bought
+key m
+run 2s
+shot modify
+key m
+run 2s
+shot rebuild_question
+key enter
+run 2s
+shot material
+key m
+run 2s
+shot rebuilt
+key enter
+run 2s
+key x
+run 2s
+shot modified
+key a
+run 2s
+shot repair_list
+key a
+run 2s
+shot repair_question
+key enter
+run 2s
+shot repaired
+key x
+run 4s
+mark leave port
+key x
+run 3s
+shot wages
+key o
+run 3s
+shot boarded
+key enter
+run 4s
+shot orbit_again
+key l
+run 4s
+shot left_orbit
+mark save p723
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p723
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

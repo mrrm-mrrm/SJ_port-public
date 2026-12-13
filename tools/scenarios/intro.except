@@ -1,0 +1,11 @@
+# [DR-1.0.1 #109] TA-1.0.1.4 AD-12: the game-layer functions of the traced intro that the port has no
+# counterpart for, left out of port_scenario.py's functions comparison (--except): the original's main
+# (sj_main is U§4.2's entry for it), gui_deinit (C1:AD-9) and the list module (C2:AD-14).
+main
+sj_main
+gui_deinit
+list_init
+list_insert
+list_is_last
+list_find_name
+list_remove

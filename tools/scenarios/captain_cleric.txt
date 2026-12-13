@@ -1,0 +1,100 @@
+# [DR-1.0.1 #116] C4 oracle sweep (TA-1.0.1.4 §8, AD-12): captain creation of a male lawful-neutral gnome
+# CLERIC on the clock of the last Sunday of October 1994 (the day daylight saving ends). A neutral captain
+# makes captain_create roll the officers' alignments (crew_alignment_roll; its paladin becomes a
+# fighter). True neutral is pressed on the alignment screen first: not an alignment for a cleric. On the
+# sheet (flags 0Dh): SPELLS, then STUDY (spell_wisdom_bonus for a cleric): Space to the first level-1
+# spell, ADD twice, Space, ADD, SUB; Space 28 times to row 30, a level-4 spell (rows: the level-1 title,
+# 6 level-1 spells, a blank and a title, 6, 2, 9, 2, 6, 2, 6), ADD: THAT SPELL IS TOO HIGH LEVEL for a
+# level-5 cleric, closed with Enter; EXIT; the memorized list, EXIT; ITEMS, EXIT; OK, the story, ESC 5 s
+# after it (as captain_seed). Never P at the title menu.
+description SJ captain creation, sweep #116: CLERIC/LN/GNOME/MALE, SPELLS and STUDY, ITEMS; clock 12:00:00 10-30-1994
+exe SJ
+clock 12:00:00 10-30-1994
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark create captain
+key c
+run 3s
+shot warning
+key e
+run 4s
+shot class
+key c
+run 3s
+shot alignment
+mark true neutral is not an alignment for a cleric
+key 5
+run 2s
+shot alignment_tn
+key 4
+run 3s
+shot race
+key g
+run 3s
+shot sex
+key m
+run 3s
+shot name
+ctrl x
+type tracer
+key enter
+run 10s
+shot sheet
+mark spells, then study
+key s
+run 3s
+shot cast
+key s
+run 3s
+shot study
+key space
+run 1s
+key a a
+run 1s
+key space
+run 1s
+key a
+run 2s
+shot study_added
+key s
+run 2s
+shot study_sub
+mark down to a level-4 spell
+key space space space space space space space space space space space space space space
+key space space space space space space space space space space space space space space
+run 2s
+shot study_row30
+key a
+run 2s
+shot study_too_high
+key enter
+run 2s
+key x
+run 3s
+shot cast_memorized
+key x
+run 3s
+shot sheet_after_spells
+mark items
+key i
+run 3s
+shot items
+key x
+run 3s
+shot sheet_after_items
+key o
+run 6s
+shot story
+key enter
+run 5s
+shot title_again
+mark escape at the title menu
+key esc
+exit 20s

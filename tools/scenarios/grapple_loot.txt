@@ -1,0 +1,145 @@
+# P7.08 scenario "grapple_loot": a real boarding, SF3 -> OTC -> SF3 through GRAPPLED!!. A mixed run
+# (dosbox_trace.py's `trace on`): everything up to the enemy within grapple range runs untraced and
+# deterministic, tick by tick as with --fast (the key sequence was searched that way: `--fast` on this
+# file replays the same untraced part, byte for byte); the trace starts at the first GRAPPLE in range.
+#   python tools/dosbox_trace.py tools/scenarios/grapple_loot.txt          # -> traces/p701/grapple_loot
+#   python tools/dosbox_trace.py --fast tools/scenarios/grapple_loot.txt --out traces/p708/x   # untraced
+# SF3 on the save S3, no fixture: the DOS clock 08:00:02 (the default 08:00:00 + 2 s; the clock seeds
+# rand()) makes the first encounter on the way to H'CATHA a derelict: personality 6, SHARK OF THE VOID
+# (hammership, 60 t, hull 15/60, no helm, tactic 6: out of the fight) with no crew (opcrew.crw holds a
+# count of 0). Our galleon (MEANDERING BEAST, 40 t, speed 8 on EASY) stops, turns and moves to about
+# 180 units off the derelict's straight path (it drifts at 3.9 units a tick), stops, and waits until
+# g_enemy_dist is within 225; then GRAPPLE (G): each try adds a line per spare crew member's roll,
+# min(40, 60) / 10 = 4 lines give "GRAPPLED!!" (g_combat_state 2). board_enemy_ship saves temp.gsf and
+# execs OTC; with no enemy crew OTC opens the walk panel (g_combat_phase 32h), LOOT (L) sets g_combat+0
+# and OTC execs SF3 with mode 4: load_game("temp.gsf"), board_result_apply, loot_enemy_ship (TAKE
+# THEIRS? no; their MAJOR HELM? no; GET SHIP WEAPONS: EXIT; GET CARGO: EXIT; the gold; KEEP the items).
+# The untraced part steps the guest by whole BIOS ticks (t); `collect-now` keeps the state files at each
+# exec (at_otc/, at_sf3/) besides before/ and after/.
+description SF3 -> OTC -> SF3: an encounter, the helm to within 225 units, GRAPPLE until GRAPPLED!!, OTC's walk (no enemy crew), LOOT, SF3's mode 4 (loot_enemy_ship)
+exe SF3
+args 6384548 3
+nam S3
+clock 08:00:02 06-01-1993
+# [DR-1.0.1 #348] TA-1.0.1.11 §4.8, §8, AD-15 (as #205's travel.txt): SJ_decomp's grapple_loot without the
+# eight shots and the two collect-nows after its grapple, which the port's run cannot reach: its fight starts
+# from a roll the frames place, and the port's run meets no enemy before the grapple (C8:AD-20, CP_251 DR-10).
+# What it drops is loot_snapshot's. Every other line stays SJ_decomp's, `trace on` and the marks included, so its
+# three shots before the grapple and its collect stay as C8 ran them; its functions row, whose traced run begins at
+# the grapple, waits for #289, which lets a comparison start at the trace's mark. No .except and no .expect.
+collect TEMP.* DEFAULT.* *.CRW OP.CRG CAPLOG.LOG
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+# NAVIGATE: OUTER PLANETS, SET NEW COURSE x 4 (H'CATHA), EXIT, SPELLJAM TO DESTINATION, Space (fast travel)
+key f4
+run 1.5s
+key n
+run 2s
+key o
+run 1.5s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+run 3s
+mark fast travel
+key space
+# the daily roll's encounter (g_combat_state, DGROUP:8B15)
+until SF3 DGROUP:8B15 >= 1 max 40s step 0.5s
+run 2s
+shot encounter
+mark steer
+# the derelict 3,340 units off the port bow, drifting straight on at heading 412 (it moves along
+# 153 degrees, 3.9 units a tick; its path passes about 560 units to our starboard): stop (the speed,
+# ship_obj.speed, DGROUP:6B8E), turn left to about 697 (ship_obj.heading, DGROUP:6B90), ahead at speed 4
+# towards its path until ship_obj.pos.x (DGROUP:6B76, a word compared unsigned: x stays negative)
+# reaches -372, stop about 180 units off its path, and wait for it
+keydown down
+until SF3 word DGROUP:6B8E == 0 max 5s step 1t
+keyup down
+run 1t
+keydown left
+until SF3 word DGROUP:6B90 <= 700 max 5s step 1t
+keyup left
+run 1t
+keydown up
+until SF3 word DGROUP:6B8E == 4 max 5s step 1t
+keyup up
+run 1t
+until SF3 word DGROUP:6B76 <= 65164 max 30s step 1t
+keydown down
+until SF3 word DGROUP:6B8E == 0 max 5s step 1t
+keyup down
+run 1t
+shot stopped
+# g_enemy_dist (DGROUP:6B1E, a long below 65536 here) within the grapple range of 225
+until SF3 word DGROUP:6B1E <= 224 max 60s step 1t
+shot in_range
+# the trace starts here: GRAPPLE until "GRAPPLED!!" (g_combat_state 2); each try adds lines (one per spare
+# crew member's roll, min(40, 60) / 10 = 4 needed); a press after it is lost in board_enemy_ship's save
+trace on
+mark grapple
+key g
+key g
+key g
+until-exe OTC max 30s step 0.25s
+# [#348] no `collect-now at_otc`: loot_snapshot's (AD-15)
+mark otc
+# no enemy crew: the walk panel (g_combat_phase, OTC DGROUP:3D11, 32h)
+until OTC DGROUP:3D11 == 0x32 max 20s step 0.25s
+run 4s
+# [#348] no `shot walk`: loot_snapshot's (AD-15)
+mark loot
+key l
+until-exe SF3 max 20s step 0.25s
+# [#348] no `collect-now at_sf3`: loot_snapshot's (AD-15)
+mark sf3 mode 4
+until SF3 word DGROUP:6648 == 4 max 20s step 0.25s
+run 4s
+# [#348] no `shot take_ship`: loot_snapshot's (AD-15)
+# "You have a GALLEON, they have a HAMMERSHIP, TAKE THEIRS?" No
+key n
+run 2s
+# [#348] no `shot take_helm`: loot_snapshot's (AD-15)
+# "YOU HAVE A MINOR HELM, THEY HAVE A MAJOR HELM, TAKE?" No
+key n
+run 2s
+# [#348] no `shot get_weapons`: loot_snapshot's (AD-15)
+# GET SHIP WEAPONS: EXIT (X)
+key x
+run 2s
+# [#348] no `shot get_cargo`: loot_snapshot's (AD-15)
+# GET CARGO - MAX 15 TONS: NONE; EXIT
+key x
+run 2s
+# [#348] no `shot gold`: loot_snapshot's (AD-15)
+# "YOU FIND 2000 GOLD!" OK
+key o
+run 2s
+# [#348] no `shot item`: loot_snapshot's (AD-15)
+# "YOU FIND A ...! KEEP IT?" OK, for up to 7 items (1-5 and EASY's 0-2); O is no key of the combat panel
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 2s
+# [#348] no `shot looted`: loot_snapshot's (AD-15)
+quit

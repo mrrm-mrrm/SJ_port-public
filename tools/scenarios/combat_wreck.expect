@@ -1,0 +1,37 @@
+# [DR-1.0.1 #251] TA-1.0.1.8 §8 (AD-20; C4:AD-12's pattern, laid out as combat_snapshot.expect): what the port's
+# combat_wreck run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/combat_wreck/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/combat_wreck.txt, recorded in C8's sweep batch (T-7.1). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed files (CP_251 DR-5): the wreck's end writes the log's entry into CAPLOG.LOG (caplog_entry_end) and
+# encounter_award_captain(0) changes the captain's record, which the save's DEFAULT.PTY carries with the fight's
+# encounter_crew; SAVE CURRENT GAME as P711 writes the save's three files and DEFAULT.NAM. FIRE's rolls (the hits,
+# their damage) reach P711.GSF's hit and damage counts, which the driver's frame-count rule settles where the
+# frames runs show them moving (TA-1.0.1 §4.11).
+files CAPLOG.LOG DEFAULT.NAM DEFAULT.PTY P711.GSF P711.PTY P711.SFI
+
+# Every collected file present after the run: the thirteen the four C6 globs collect from the sandbox and
+# the save P711's three. Two pairs take rules; on the other fourteen any field that differs from the original's
+# is unexpected.
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+allow fields.name_tail  # GD:PD-13: the port's record ends at the name; the original's bytes after it are leftovers
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/P711.GSF after/P711.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+allow fields.game.enemy.weapons  # TA-1.0.1.8 §4.8: the port keeps the save's four bytes (CP_226 D-3)
+allow fields.dgroup.enemy_sprite_top  # GD:PD-75: no sun or planet in view, so the original's value is undefined
+pair ../orig/after/P711.PTY after/P711.PTY
+pair ../orig/after/P711.SFI after/P711.SFI
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

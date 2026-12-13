@@ -1,0 +1,120 @@
+# [DR-1.0.1 #249] TA-1.0.1.8 §8 (AD-20; C4:AD-12's pattern): the variant crew_screens. SF3 on S3: VIEW CREWMEMBER,
+# ASSIGN OFFICERS with a change, CARGO STATUS, WEAPON STATUS, REPAIRS' refusal ("SHIP IS NOT DAMAGED."), the LOG
+# and PRINT (GD:AC-27: "READY PRINTER.", then "PRINTER NOT READY. TRY AGAIN?"), SPECIFICATIONS FOR VESSEL, then a
+# SAVE as P707 (CP_249 D-7).
+# The fixture: S3's log is empty, so PRINT could not be pressed; S3.SFI's caplog takes S5's and S6's own line,
+# which load_game writes to CAPLOG.LOG. The CHANGE is on the CAPTAIN row with crew row 0 (TESTER) and no arrow
+# key: the kept quirk takes spare_crew one down. The closing save, beyond TA-1.0.1.8 §8's list, brings the
+# CHANGE and CARGO STATUS's rounding into the files. No key list sends a keypad key (CP_197 §6 R-3): the pickers
+# are taken at their row 0.
+# The printer (#251, CP_249 R-3): DOSBox-X's own default is parallel1=printer, a virtual printer that reports
+# ready, so the original would print the log; GD:RL-16 has no printer, so the original's run takes LPT1 away
+# (set below) and asks "PRINTER NOT READY. TRY AGAIN?" as the port does (TA-1.0.1.8 AD-12). The port ignores it.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 on S3, its log given S5's line: VIEW CREWMEMBER, ASSIGN OFFICERS with a change, CARGO STATUS, WEAPON STATUS, REPAIRS, the LOG and PRINT, SPECIFICATIONS FOR VESSEL, a save
+exe SF3
+args 6384548 3
+nam S3
+set parallel parallel1=disabled
+field S3.SFI fields.caplog "1st of JAN, 1992: DOCKED AT TORIL.\n"
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* P707.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark crew menu
+key f3
+run 3s
+shot crew_menu
+key v
+run 2s
+shot view_select
+key enter
+run 3s
+shot sheet
+key x
+run 2s
+shot view_select_again
+key x
+run 2s
+shot view_left
+key o
+run 2s
+shot officers
+key c
+run 2s
+shot officer_select
+key enter
+run 2s
+shot officer_changed
+key x
+run 2s
+shot officers_closed
+key x
+run 2s
+mark ship menu
+key f2
+run 1.5s
+shot ship_menu
+key c
+run 2s
+shot cargo
+key x
+run 2s
+key w
+run 2s
+shot weapons
+key i
+run 2s
+shot weapon_info
+key x
+run 2s
+key x
+run 2s
+key r
+run 2s
+shot repair_refused
+key enter
+run 2s
+key l
+run 2s
+shot log
+key p
+run 2s
+shot ready_printer
+key enter
+run 2s
+shot printer_not_ready
+key enter
+run 2s
+shot after_print
+key x
+run 2s
+key v
+run 3s
+shot specs
+key m
+run 2s
+shot specs_more
+key x
+run 2s
+key x
+run 2s
+shot ship_menu_closed
+mark save
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p707
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

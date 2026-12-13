@@ -1,0 +1,51 @@
+# [DR-1.0.1 #116] C4 oracle sweep (TA-1.0.1.4 §8, AD-12): the port-side captain with another DOS clock, so
+# another seed for SJ's one brand_srand: a winter date (no daylight saving), another year. The same path as
+# captain: FIGHTER/LG/HUMAN/MALE "TRACER", the sheet (OK), the story, ESC. One step changed: the ESC comes
+# 5 s after the story's Enter, not 8 s, inside the title's next credits deadline (800 + a draw of 0-299
+# ticks of 100 Hz after the menu's handler returns), which a small draw puts before captain's ESC in a port
+# that computes in no time. Never P at the title menu.
+description SJ captain creation, sweep #116: captain's keys on the clock 21:13:07 01-17-1994
+exe SJ
+clock 21:13:07 01-17-1994
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark create captain
+key c
+run 3s
+shot warning
+key e
+run 4s
+shot class
+key f
+run 3s
+shot alignment
+key 1
+run 3s
+shot race
+key h
+run 3s
+shot sex
+key m
+run 3s
+shot name
+ctrl x
+type tracer
+key enter
+run 10s
+shot sheet
+key o
+run 6s
+shot story
+key enter
+run 5s
+shot title_again
+mark escape at the title menu
+key esc
+exit 20s

@@ -1,0 +1,109 @@
+# [DR-1.0.1 #116] C4 oracle sweep (TA-1.0.1.4 §8, AD-12): captain creation of a female chaotic-evil elf
+# MAGE on a leap-year clock, then the sheet's other buttons. An evil captain makes captain_create roll the
+# officers' alignments (crew_alignment_roll; its ranger and paladin become fighters). On the sheet
+# (flags 0Dh): RE-ROLL once; SPELLS, where CAST is disabled, then STUDY: Space moves to the first
+# level-1 spell, ADD five times (the fifth past a level-5 mage's four: the MEMORIZED MAX box, closed with
+# Enter), SUB once, EXIT; the memorized list, EXIT; ITEMS: DROP the first item with OK, DROP the next with
+# NO, EXIT; OK, the story, ESC 5 s after it (as captain_seed). Gnome is pressed on the race screen first:
+# not a race for a mage. Never P at the title menu.
+# No story shot (#116 classify, CP_116 F-2): the first recording caught the original mid-present of a
+# scroller step (rows 0-190 one step, 191-199 the step before), which --fast repeats for the same script;
+# the other seven scenarios shoot the same story.
+description SJ captain creation, sweep #116: MAGE/CE/ELF/FEMALE, RE-ROLL, SPELLS and STUDY, ITEMS and DROP; clock 06:45:30 03-01-1996
+exe SJ
+clock 06:45:30 03-01-1996
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark create captain
+key c
+run 3s
+shot warning
+key e
+run 4s
+shot class
+key m
+run 3s
+shot alignment
+key 9
+run 3s
+shot race
+mark gnome is not a race for a mage
+key g
+run 2s
+shot race_gnome
+key e
+run 3s
+shot sex
+key f
+run 3s
+shot name
+ctrl x
+type tracer
+key enter
+run 10s
+shot sheet
+mark re-roll
+key r
+run 4s
+shot sheet_reroll
+mark spells: cast disabled, then study
+key s
+run 3s
+shot cast
+key c
+run 2s
+shot cast_disabled
+key s
+run 3s
+shot study
+key space
+run 2s
+shot study_row1
+key a a a a a
+run 3s
+shot study_max
+key enter
+run 2s
+key s
+run 2s
+shot study_sub
+key x
+run 3s
+shot cast_memorized
+key x
+run 3s
+shot sheet_after_spells
+mark items: drop with ok, then with no
+key i
+run 3s
+shot items
+key d
+run 2s
+shot drop_ask
+key o
+run 3s
+shot dropped
+key d
+run 2s
+shot drop_ask_again
+key n
+run 2s
+shot drop_refused
+key x
+run 3s
+shot sheet_after_items
+key o
+run 6s
+key enter
+run 5s
+shot title_again
+mark escape at the title menu
+key esc
+exit 20s

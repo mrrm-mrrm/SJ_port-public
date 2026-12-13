@@ -1,0 +1,18 @@
+# [DR-1.0.1 #350] TA-1.0.1.11 §8, AD-15 (C4:AD-12's pattern, laid out as combat_snapshot.expect): what the port's
+# ending_finale run must leave, field for field the original's: the save TORIL_FN, made at Toril before the finale.
+# port_scenario.py checks it with tmp/oracle/ending_finale/port as the run folder (DIR); ../orig beside it is the
+# original's --fast run of tools/scenarios/ending_finale.txt, C11's sweep's (T-5.1). No `run` line.
+# The rules are predictions the recording corrects (CP_323 R-2). Frame counters in the GSF (the enemy's helm frame,
+# the tactic's time, the weapon blink) take no rule: they are the driver's frame-count rule's (U§4.11).
+files DEFAULT.NAM TORIL_FN.GSF TORIL_FN.PTY TORIL_FN.SFI
+
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+allow fields.name_tail  # GD:PD-13: the port's record ends at the name; the original's bytes after it are leftovers
+pair ../orig/after/TORIL_FN.GSF after/TORIL_FN.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+allow fields.game.enemy.weapons  # TA-1.0.1.8 §4.8: the port keeps the save's four bytes (CP_226 D-3)
+allow fields.dgroup.enemy_sprite_top  # GD:PD-75: no sun or planet in view, so the original's value is undefined
+pair ../orig/after/TORIL_FN.PTY after/TORIL_FN.PTY
+pair ../orig/after/TORIL_FN.SFI after/TORIL_FN.SFI

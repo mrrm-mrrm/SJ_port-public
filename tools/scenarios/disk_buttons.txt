@@ -1,0 +1,70 @@
+# [DR-1.0.1 #197] C7's oracle sweep, variant V-1 (TA-1.0.1.7 §8 as amended; CP_197 §2): the DISK menu's five
+# buttons on S3, started as travel: LOAD A SAVED GAME cancelled by QUIT (the timer paused), SAVE CURRENT GAME
+# cancelled by QUIT, QUIT CURRENT GAME answered NO, SAVE AND QUIT CURRENT GAME cancelled by QUIT (the menu
+# stays), EXIT DISK OPTIONS, then SAVE AND QUIT CURRENT GAME as P702, back to DOS. Both runs use this file: the
+# original's --fast recording and the port's replay.
+description SF3 DISK menu: LOAD, SAVE, SAVE AND QUIT cancelled, QUIT answered NO, EXIT, SAVE AND QUIT as P702
+exe SF3
+args 6384548 3
+nam S3
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* P702.*
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark disk menu
+key f1
+run 1.5s
+shot disk_menu
+mark load cancelled
+key l
+run 3s
+shot load_requester
+# under LOAD's paused timer the original may hold a key for up to about 5 s (GD:PD-74): 7 s before the shot
+key q
+run 7s
+shot load_cancelled
+mark save cancelled
+key f1
+run 1.5s
+key s
+run 3s
+shot save_requester
+key q
+run 3s
+shot save_cancelled
+mark quit answered no
+key f1
+run 1.5s
+key q
+run 1.5s
+shot quit_question
+key n
+run 1.5s
+shot quit_no
+mark save and quit cancelled
+key n
+run 3s
+key q
+run 3s
+shot save_quit_cancelled
+mark exit disk options
+key x
+run 1.5s
+shot disk_exited
+mark save and quit
+key f1
+run 1.5s
+key n
+run 3s
+key f
+run 1s
+ctrl x
+type p702
+run 1s
+shot save_quit_dialog
+key enter
+run 1s
+key o
+exit 20s

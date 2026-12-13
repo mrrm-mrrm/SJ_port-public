@@ -1,0 +1,106 @@
+# [DR-1.0.1 #350] TA-1.0.1.11 §8 (AD-15; C4:AD-12's pattern; CP_350 §2 D-7): the sweep's variant ending_crew, the
+# ending OTC shows: no able figure of ours is left at a round's end, so combat_figures_recount calls game_over(3)
+# (DEFOH's text over the nebula) and OTC execs SJ. Nobody has to be killed for it: all ten officers and all thirty
+# sailors are dead in the fight's files, and of the enemy's crew one sailor lives, CREW 0, whom the player moves
+# (ai 0). One END is the whole round. The dead have -20 hit points: above -15 a round's end would bleed them.
+# At SJ's title the first key comes as early as the original can take one: C (CREATE CAPTAIN) at the menu's
+# first counted tick (title_menu_tick's count, SJ DGROUP:2C84), and `warning` is the screen it opens (CP_350 §2 Q-2;
+# never P: copy protection).
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's included,
+# needs a new recording (CP_197 R-6).
+description OTC boarding fight with our crew dead: one END, the ending, SJ, the title's first key
+exe OTC
+args 6384548 1 1 0
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+field DEFAULT.PTY records[0].hp -20
+field DEFAULT.PTY records[1].hp -20
+field DEFAULT.PTY records[2].hp -20
+field DEFAULT.PTY records[3].hp -20
+field DEFAULT.PTY records[4].hp -20
+field DEFAULT.PTY records[5].hp -20
+field DEFAULT.PTY records[6].hp -20
+field DEFAULT.PTY records[7].hp -20
+field DEFAULT.PTY records[8].hp -20
+field DEFAULT.PTY records[9].hp -20
+field DEFAULT.CRW records[0].hp -20
+field DEFAULT.CRW records[1].hp -20
+field DEFAULT.CRW records[2].hp -20
+field DEFAULT.CRW records[3].hp -20
+field DEFAULT.CRW records[4].hp -20
+field DEFAULT.CRW records[5].hp -20
+field DEFAULT.CRW records[6].hp -20
+field DEFAULT.CRW records[7].hp -20
+field DEFAULT.CRW records[8].hp -20
+field DEFAULT.CRW records[9].hp -20
+field DEFAULT.CRW records[10].hp -20
+field DEFAULT.CRW records[11].hp -20
+field DEFAULT.CRW records[12].hp -20
+field DEFAULT.CRW records[13].hp -20
+field DEFAULT.CRW records[14].hp -20
+field DEFAULT.CRW records[15].hp -20
+field DEFAULT.CRW records[16].hp -20
+field DEFAULT.CRW records[17].hp -20
+field DEFAULT.CRW records[18].hp -20
+field DEFAULT.CRW records[19].hp -20
+field DEFAULT.CRW records[20].hp -20
+field DEFAULT.CRW records[21].hp -20
+field DEFAULT.CRW records[22].hp -20
+field DEFAULT.CRW records[23].hp -20
+field DEFAULT.CRW records[24].hp -20
+field DEFAULT.CRW records[25].hp -20
+field DEFAULT.CRW records[26].hp -20
+field DEFAULT.CRW records[27].hp -20
+field DEFAULT.CRW records[28].hp -20
+field DEFAULT.CRW records[29].hp -20
+field OPCREW.CRW records[1].hp -20
+field OPCREW.CRW records[2].hp -20
+field OPCREW.CRW records[3].hp -20
+field OPCREW.CRW records[4].hp -20
+field OPCREW.CRW records[5].hp -20
+field OPCREW.CRW records[6].hp -20
+field OPCREW.CRW records[7].hp -20
+field OPCREW.CRW records[8].hp -20
+field OPCREW.CRW records[9].hp -20
+field OPCREW.CRW records[10].hp -20
+field OPCREW.CRW records[11].hp -20
+field OPCREW.CRW records[12].hp -20
+field OPCREW.CRW records[13].hp -20
+field OPCREW.CRW records[14].hp -20
+field OPCREW.CRW records[15].hp -20
+field OPCREW.CRW records[16].hp -20
+field OPCREW.CRW records[17].hp -20
+field OPCREW.CRW records[18].hp -20
+field OPCREW.CRW records[19].hp -20
+field OPCREW.CRW records[20].hp -20
+field OPCREW.CRW records[21].hp -20
+field OPCREW.CRW records[22].hp -20
+field OPCREW.CRW records[23].hp -20
+field OPCREW.CRW records[24].hp -20
+field OPCREW.CRW records[25].hp -20
+field OPCREW.CRW records[26].hp -20
+field OPCREW.CRW records[27].hp -20
+field OPCREW.CRW records[28].hp -20
+field OPCREW.CRW records[29].hp -20
+run 8s
+shot deck
+key e
+run 8s
+shot ending
+run 8s
+shot ending_scroll
+key space
+until-exe SJ max 60s step 0.5s
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 1 max 60s step 1t
+key c
+run 3s
+shot warning
+quit

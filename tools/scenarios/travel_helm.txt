@@ -1,0 +1,69 @@
+# [DR-1.0.1 #251] TA-1.0.1.8 §8 (C8's oracle sweep; C4:AD-12's pattern): the variant travel_helm. SF3 on S3 in
+# normal flight, out of combat: the helm by the arrow keys held (helm_turn_right, helm_turn_left, helm_faster,
+# helm_slower: SJ:game/sf3-combat.md "The helm"), then the travel panel's SPELLJAM (J) with no course, which
+# jam_mode_auto_select steers by the nearest planet each step, its stop (A), SPELLJAM again and Down, which only
+# drops to normal flight (nspace_button_press: SJ:game/sf3-crew.md "The button panels"), then a SAVE as P708,
+# which brings the heading, the speed and the place into the files.
+# The arrows reach the game through kbd_isr in the bow view (no passthrough screen is open, g_gui_state is 0),
+# so Num Lock plays no part (CP_197 §6 R-3). S3 lies 200 cells from TORIL with no course: the jam is mode 1
+# (1 game second every 23 steps), so no day passes and no encounter is rolled.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 on S3: the helm by the arrow keys, SPELLJAM with no course and its stop, SPELLJAM left by Down, a save
+exe SF3
+args 6384548 3
+nam S3
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* P708.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark helm
+keydown right
+run 1s
+keyup right
+run 1s
+shot turned_right
+keydown left
+run 2s
+keyup left
+run 1s
+shot turned_left
+keydown up
+run 2s
+keyup up
+run 1s
+shot faster
+keydown down
+run 1s
+keyup down
+run 1s
+shot slower
+mark spelljam
+key j
+run 2s
+shot jamming
+key a
+run 2s
+shot jam_stopped
+key j
+run 1s
+key down
+run 2s
+shot jam_left
+mark save
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p708
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

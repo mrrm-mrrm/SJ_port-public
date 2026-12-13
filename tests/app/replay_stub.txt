@@ -1,0 +1,9 @@
+# [DR-1.0.1 #46] [DR-1.0.1 #108] [DR-1.0.1 #146] app.sjport_replay_stub_a and _b: the real sjport,
+# whose OTC stub ends the run with its fatal at tick 0 (coding plan CP_46 §4; TA-1.0.1.4 AD-13,
+# CP_108 D-5). #146: OTC, since sf3_main is SF3's entry now (TA-1.0.1.6 §10; CP_146 D-9).
+# [DR-1.0.1 #302] otc_main is OTC's real entry now: with --install unused it ends at lib_init's
+# first font at tick 0, the runs' and the files' names kept (coding plan CP_302 D-10, R-9).
+start OTC 1 6 0
+at 0 shot s0
+at 5 shot never
+end 9

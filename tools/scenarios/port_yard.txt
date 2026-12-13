@@ -1,0 +1,166 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern; CP_285 D-5, D-7): the variant port_yard. SF3 on S3:
+# the course to TORIL and DOCK AT WATERDEEP (port_shopping's keys), the taxes box; the HARBORMASTER's REPAIR HULL
+# DAMAGE with ESC on its box (TA-1.0.1.9 §4.1: 4 repairs the pre-filled points), BUY of the first listed ship
+# weapon (MEDIUM BALLISTA, into slot 3), CHANGE SHIPS NAME to JAMMER; the WATERDEEP SHIPPING DEPOT's SELL CARGO of
+# the first hold line (ELM PLANKS), PICK UP CARGO with its manifest and the job accepted, CHECK CARGO MANIFEST;
+# the wages, LEAVE ORBIT, the SHIP menu's CHECK SHIP'S MANIFEST, then a SAVE as P721.
+# The fixtures (AD-11: they make the chances certain whatever the stream):
+# - the navigator's bridge level 10, as in p704_buy, so the course error rarely misses TORIL (CP_285 R-1);
+# - Waterdeep's week and month dates set to S3's day 0 (PORT30.ROL comes from S3.SFI's copy on load_game), so
+#   neither update runs: no week_mission_pick draw, no restock, no ten-gold loan;
+# - TESTER's gold 20000 for the repair, the weapon and the name (taxes and collateral read the assets);
+# - the hull 4 points down (36 of 40, repair_cargo's);
+# - Waterdeep's cargo-job chance 100, which every d100 meets (S3's prestige 0 adds no band);
+# - the shipyard's stock (ART/DRY4.INV) lines 1-4 at 0: lines 0 and 5-7 already are, so the first listed line is
+#   file line 8, MEDIUM BALLISTA, with zero-count lines before it (GD:PD-46 in play).
+# No key list sends a keypad key (CP_197 §6 R-3): the lists are taken at their first row. The closing save
+# brings the gold, the ship and the job into files (CP_249 D-7's reason); the DISK menu is refused while docked.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 on S3 at Waterdeep: the shipyard's repair, a weapon bought, the ship renamed; the warehouse's sale and a cargo job; the ship's manifest, a save
+exe SF3
+args 6384548 3
+nam S3
+field S3.PTY trailer.position_level[4] 10
+field S3.PTY records[0].gold 20000
+field S3.GSF fields.game.ship.hull 36
+field S3.SFI fields.ports[3].week_day 0
+field S3.SFI fields.ports[3].month_day 0
+field S3.SFI fields.ports[3].cargo_jobs 100
+field ART/DRY4.INV fields.lines[1].count 0
+field ART/DRY4.INV fields.lines[2].count 0
+field ART/DRY4.INV fields.lines[3].count 0
+field ART/DRY4.INV fields.lines[4].count 0
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* ART/DRY4.INV ART/WRH4.INV P721.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+until SF3 DGROUP:8B1A != 0 max 60s step 0.5s
+run 3s
+shot orbit
+mark dock
+key w
+run 5s
+shot taxes
+key x
+run 4s
+shot port
+mark shipyard
+key h
+run 4s
+shot shipyard
+key r
+run 2s
+shot repair_box
+key esc
+run 2s
+shot repaired
+key b
+run 4s
+shot buy_list
+key a
+run 1.5s
+shot buy_added
+key o
+run 4s
+shot bought
+key c
+run 2s
+shot name_question
+key enter
+run 2s
+shot name_box
+ctrl x
+type jammer
+run 1s
+key enter
+run 1s
+key o
+run 2s
+shot named
+key x
+run 4s
+mark warehouse
+key d
+run 4s
+shot warehouse
+key s
+run 4s
+shot sell_list
+key a
+run 1.5s
+shot sell_marked
+key o
+run 4s
+shot sold
+key p
+run 3s
+shot job_manifest
+key x
+run 2s
+shot job_question
+key enter
+run 2s
+shot job_loaded
+key m
+run 3s
+shot job_check
+key x
+run 2s
+key x
+run 4s
+mark leave port
+key x
+run 3s
+shot wages
+key o
+run 3s
+shot boarded
+key enter
+run 4s
+shot orbit_again
+key l
+run 4s
+shot left_orbit
+mark manifest
+key f2
+run 1.5s
+shot ship_menu
+key m
+run 2s
+shot ship_manifest
+key x
+run 2s
+key x
+run 2s
+mark save p721
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p721
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

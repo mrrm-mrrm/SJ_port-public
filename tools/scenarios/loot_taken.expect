@@ -1,0 +1,51 @@
+# [DR-1.0.1 #350] TA-1.0.1.11 §8, AD-15 (C4:AD-12's pattern, laid out as combat_snapshot.expect): what the port's
+# loot_taken run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/loot_taken/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/loot_taken.txt, C11's sweep's (T-5.1). No `run` line.
+# The changed files: loot_snapshot's six, the cargo GET CARGO's TAKE moves (DEFAULT.CRG, OP.CRG) and the SAVE's four.
+# The rules are predictions the recording corrects (CP_323 R-2; corrected by it, CP_350 §7 F-1, F-2). Frame counters in the GSF (the enemy's helm frame,
+# the tactic's time, the weapon blink) take no rule: they are the driver's frame-count rule's (U§4.11).
+files BOARD.CRW CAPLOG.LOG CREW.PIM DEFAULT.CRG DEFAULT.NAM DEFAULT.PIM DEFAULT.PTY OP.CRG OPCREW.CRW P706.GSF P706.PTY P706.SFI
+
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+allow fields.name_tail  # GD:PD-13: the port's record ends at the name; the original's bytes after it are leftovers
+# The enemy's hold: GD:PD-57 empties it of what TAKE took. GD:PD-42 takes every record, as the original does when the
+# word it tests past the marks is nonzero; in its recording the word is zero and its TAKE took none. So the three
+# records the port took are in our hold, P706.SFI's `cargo` below, with the values the original leaves in OP.CRG.
+pair ../orig/after/OP.CRG after/OP.CRG
+change count 3 -> 0  # GD:PD-57: the cargo taken leaves the enemy's hold; in the original it stays
+allow records[*]*  # GD:PD-57: the cargo taken leaves the enemy's hold; in the original it stays
+pair ../orig/after/P706.GSF after/P706.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+allow fields.game.enemy.party  # C5:AD-9: the running program's far pointers; our old ship's, after TAKE THEIRS
+allow fields.game.enemy.weapons  # TA-1.0.1.8 §4.8: the port keeps the save's four bytes (CP_226 D-3)
+allow fields.dgroup.enemy_sprite_top  # GD:PD-75: no sun or planet in view, so the original's value is undefined
+change fields.game.crew_ac 3 -> 7  # GD:PD-3: the loot's crew_census averages the living crew's ac_bonus, SF3's 8 for a sailor here, OTC's in the original
+pair ../orig/after/P706.PTY after/P706.PTY
+allow records[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].item_ids[*]  # GD:PD-3: the officers' items keep SF3's; the original copies OTC's
+pair ../orig/after/P706.SFI after/P706.SFI
+allow fields.crew[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].hp_max  # GD:PD-3: a sailor's hp_max of 0 keeps SF3's 0; the original copies OTC's
+change fields.crew_items[*].flags 0 -> 64  # GD:PD-6 (TA-1.0.1.10 AD-8): each living sailor's items written back with the 40h the fight sets; the original writes nothing
+change fields.party_items[*].quantity +1..+9  # GD:PD-6, GD:Q-51: the officers' arrows, bolts and sling stones at the fight's refill; the original writes nothing
+allow fields.caplog  # GD:PD-4: the port's log holds the boarding's line the original deletes with CAPLOG.TMP
+change fields.cargo[3].name * -> "ELM"  # GD:PD-42: GET CARGO's TAKE takes the enemy's three records; the original's took none
+change fields.cargo[3].quantity * -> 80  # GD:PD-42: as OP.CRG's first record
+change fields.cargo[4].name * -> "PINE"  # GD:PD-42: as OP.CRG's second record
+change fields.cargo[4].quantity * -> 80  # GD:PD-42: as OP.CRG's second record
+change fields.cargo[5].name * -> "LIMESTONE"  # GD:PD-42: as OP.CRG's third record
+change fields.cargo[5].quantity * -> 10  # GD:PD-42: as OP.CRG's third record
+allow fields.cargo[3].*  # GD:PD-42: the record's other fields
+allow fields.cargo[4].*  # GD:PD-42: the record's other fields
+allow fields.cargo[5].*  # GD:PD-42: the record's other fields

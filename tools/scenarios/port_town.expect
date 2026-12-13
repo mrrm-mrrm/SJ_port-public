@@ -1,0 +1,36 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern, laid out as crew_screens.expect): what the port's
+# port_town run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/port_town/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/port_town.txt, recorded in C9's sweep batch (T-8.1). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed files (CP_285 P-4): load_game writes S3.SFI's ledger, the fixture's dates and debt among it, to
+# PORT30.ROL, and the port writes it again on leaving (the taxes and the debt paid, the deposit); docking adds its
+# log line to CAPLOG.LOG; the healing and the gold are the party's (DEFAULT.PTY); SAVE CURRENT GAME as P720 writes
+# the save's three files and DEFAULT.NAM.
+# No drawn amount reaches these files: the fixtures leave the visit no roll (CP_285 D-6). The predictions are
+# confirmed or corrected by the recording (CP_285 R-2).
+files CAPLOG.LOG DEFAULT.NAM DEFAULT.PTY P720.GSF P720.PTY P720.SFI PORT30.ROL
+
+# Every collected file present after the run: the thirteen the four C6 globs collect from the sandbox, and
+# the save P720's three. Two pairs take rules (save_load.expect's);
+# on the other fourteen any field that differs from the original's is unexpected.
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+allow fields.name_tail  # GD:PD-13: the port's record ends at the name; the original's bytes after it are leftovers
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/P720.GSF after/P720.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+pair ../orig/after/P720.PTY after/P720.PTY
+pair ../orig/after/P720.SFI after/P720.SFI
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

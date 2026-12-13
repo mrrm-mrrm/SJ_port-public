@@ -1,0 +1,52 @@
+# [DR-1.0.1 #325] TA-1.0.1.10 §8 (AD-14; C4:AD-12's pattern; CP_325 D-1, D-6): the sweep's variant boarding_paced.
+# boarding's file (T-8.1's port-side copy: its header, its collect, its steps and shots) with two changes. Each END
+# waits for the turn it ends, as the other variants' do: 6 s when our squads (ai 1) act before the next figure, 3 s
+# before a waiting one. An END sent while the computer acts is dropped, and boarding's own 2 s lost one in the
+# traced original, so its later turns, its FLEE and its files are the original's at another turn than the port's
+# (CP_325 DR-2). Here both programs end the same eight turns: `turns` is CREW 8's, `more_turns` MELCAR THE WISE's,
+# who FLEEs; DISENGAGE? OK execs SF3 (mode 2). Both runs use this file: the original's --fast recording and the
+# port's replay; any edit, a comment's included, needs a new recording (CP_197 R-6).
+# [DR-1.0.1 #348] TA-1.0.1.11 §4.8, AD-15: extended by boarding's end in SF3, its last `run 3s` and `shot back_in_sf3`,
+# where #325's run quit once SF3 had started (the port's then stopped at C6's stub). The collect is boarding's, its
+# eight globs, and lands at that quit in both programs, so the files (GD:PD-2's purge, GD:PD-6's write-back, GD:PD-3's
+# fields, AD-5's deletes; boarding_paced.expect, boarding.expect's) compare at the same turns.
+description OTC boarding fight (deck 1 vs 1, 30 sailors), eight turns paced, flee, the exec back to SF3 (mode 2)
+exe OTC
+args 6384548 1 1 0
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+collect BOARD.CRW OPCREW.CRW TTEMP.CRW DEFAULT.PIM CREW.PIM DEFAULT.CRW DEFAULT.PTY TEMP.*
+run 8s
+shot deck
+mark end turns
+key e
+run 6s
+key e
+run 3s
+key e
+run 6s
+key e
+run 3s
+shot turns
+key e
+run 3s
+key e
+run 3s
+key e
+run 6s
+key e
+run 3s
+shot more_turns
+mark flee
+key f
+run 1.5s
+shot disengage
+key o
+until-exe SF3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 2 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 3s
+shot back_in_sf3
+quit

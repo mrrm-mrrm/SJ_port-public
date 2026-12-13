@@ -1,0 +1,154 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern; CP_285 D-5, D-6): the variant port_town. SF3 on S3:
+# the course to TORIL and DOCK AT WATERDEEP (port_shopping's keys), the arrival's debt box left with ESC untouched,
+# the taxes box, the COUNCIL OF LORDS' PAY TAXES with ESC, the TEMPLE OF ISIS' HEAL WOUNDS for TESTER with ESC,
+# OSSRIC THE MONEYLENDER's loan cancelled by ESC and a deposit of 100 typed, the wages box cancelled by ESC and
+# paid, LEAVE ORBIT, then a SAVE as P720.
+# Each ESC answers an input box untouched with TA-1.0.1.9 §4.1's value (GD:RL-5): the arrival's 30 pays the debt,
+# the hall's 4 pays, the temple's 4 heals the pre-filled points, the bank's 0 cancels and the wages' 0 stays.
+# The fixtures (AD-11: they make the chances certain whatever the stream):
+# - the navigator's bridge level 10, as in p704_buy, so the course error rarely misses TORIL (CP_285 R-1);
+# - Waterdeep's week and month dates set to S3's day 0 (PORT30.ROL comes from S3.SFI's copy on load_game), so
+#   neither update runs: no week_mission_pick draw, no restock, no ten-gold loan;
+# - TESTER 12 hit points down: S3.PTY's record and S3.GSF's crew_hp[0], which docking's crew_advance_levels
+#   copies into the officers;
+# - a debt of 100 owed at Waterdeep, which the arrival asks for.
+# No key list sends a keypad key (CP_197 §6 R-3). The closing save brings the gold, the ledger and the party into
+# files (CP_249 D-7's reason); the DISK menu is refused while docked, so it follows LEAVE ORBIT.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 on S3 at Waterdeep: a debt paid by ESC, the hall's taxes, the temple's healing, the bank's loan cancelled and a deposit, the wages, a save
+exe SF3
+args 6384548 3
+nam S3
+field S3.PTY trailer.position_level[4] 10
+field S3.PTY records[0].hp 30
+field S3.GSF fields.game.crew_hp[0] 30
+field S3.SFI fields.ports[3].week_day 0
+field S3.SFI fields.ports[3].month_day 0
+field S3.SFI fields.ports[3].taxes_owed 100
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* P720.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+until SF3 DGROUP:8B1A != 0 max 60s step 0.5s
+run 3s
+shot orbit
+mark dock
+key w
+run 5s
+shot debt_box
+key esc
+run 2s
+shot debt_paid
+key enter
+run 3s
+shot taxes
+key x
+run 4s
+shot port
+mark hall
+key l
+run 4s
+shot hall
+key p
+run 2s
+shot hall_taxes_box
+key esc
+run 2s
+shot hall_taxes_paid
+key enter
+run 2s
+key x
+run 4s
+mark temple
+key t
+run 4s
+shot temple
+key h
+run 3s
+shot heal_select
+key o
+run 3s
+shot heal_box
+key esc
+run 2s
+shot healed
+key x
+run 4s
+mark bank
+key o
+run 4s
+shot bank
+key l
+run 2s
+shot loan_box
+key esc
+run 2s
+shot loan_cancelled
+key d
+run 2s
+shot deposit_box
+ctrl x
+type 100
+run 1s
+shot deposit_typed
+key enter
+run 1s
+key o
+run 2s
+shot deposited
+key enter
+run 2s
+key x
+run 4s
+shot port_after
+mark leave port
+key x
+run 3s
+shot wages
+key esc
+run 3s
+shot wages_cancelled
+key x
+run 3s
+shot wages_again
+key o
+run 3s
+shot boarded
+key enter
+run 4s
+shot orbit_again
+key l
+run 4s
+shot left_orbit
+mark save p720
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p720
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

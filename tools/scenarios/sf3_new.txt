@@ -1,0 +1,32 @@
+# [DR-1.0.1 #170] C6 oracle sweep (TA-1.0.1.6 §8): SF3 started at start mode 0, which game_loop never hands
+# to apply_start_mode (SJ:exe-flow.md "SF3"), so the bow view of game_new's own game (SJ:game/sf3-encounters.md
+# "The screen and a new game": the ship at TORIL, heading 200h, speed 0, the planets placed by game_new's
+# clock, 100 stars in random directions from this run's draws) on its own DOS clock, so its own seed for SF3's
+# one srand in main. No save is loaded (no nam): game_new reads the sandbox's current game (DEFAULT.PTY,
+# TESTER). Then the four views (SJ:game/sf3-travel.md "The view", keys: F7 300h, F8 100h, F9 200h, F6 0; F6
+# and F9 also free the dust and run 20 dust updates) with their frames, and V ("VERSION 1.1").
+description SF3 start mode 0: game_new's bow view, the views F7, F8, F9, F6, V; clock 19:45:12 12-24-1994
+exe SF3
+args 6384548 0
+clock 19:45:12 12-24-1994
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 4s
+shot bow_view
+mark views
+key f7
+run 1s
+shot port_view
+key f8
+run 1s
+shot starboard_view
+key f9
+run 1s
+shot stern_view
+key f6
+run 1s
+shot bow_again
+mark version
+key v
+run 1s
+shot version
+quit

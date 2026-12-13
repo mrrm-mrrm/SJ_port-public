@@ -1,0 +1,72 @@
+# P7.01 scenario "port_shopping": SF3 on the save S3; course to TORIL and spelljam (as in
+# "travel"), DOCK AT WATERDEEP (W), the taxes window (EXIT), the port; ALDUR'S QUALITY WEAPONS
+# (W), BUY, TESTER shops (OK), ADD one SHORT SWORD, OK; EXIT THE STORE, EXIT FROM TORIL, the
+# crew's wages (OK), the boarding message (Enter), LEAVE ORBIT.
+# [DR-1.0.1 #287] Port-side copy (TA-1.0.1.4 AD-12; TA-1.0.1.9 §8 as amended by #287; CP_287 R-1, §7 F-1): SJ_decomp's
+# file with p704_buy's navigator line. With S3's navigator at level 5 the original's --fast recording missed TORIL
+# (the docking until timed out at tick 994; every shot shows wildspace), so the port's screens had nothing to be
+# compared with. At level 10 course_apply_nav_error errs on 6 % of its rolls instead of 30 %; C9's variants, with
+# the same steps to the docking, docked at tick 436. The keys and waits are SJ_decomp's; the functions comparison
+# stays against the traced traces/p701/port_shopping (no hash check). Any edit, a comment's included, needs a new
+# recording (CP_197 R-6).
+description SF3 port: dock at Waterdeep (Toril), buy a short sword at the weapons shop, wages, leave
+exe SF3
+args 6384548 3
+nam S3
+# the navigator's bridge level (PARTY.position_level[4], 5 in S3) set to 10, as in p704_buy
+field S3.PTY trailer.position_level[4] 10
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+until SF3 DGROUP:8B1A != 0 max 40s step 0.5s
+run 3s
+shot orbit
+mark dock
+key w
+run 5s
+shot taxes
+key x
+run 4s
+shot port
+mark weapons shop
+key w
+run 4s
+key b
+run 3s
+shot shopper
+key o
+run 4s
+shot buy_list
+key a
+run 1.5s
+key o
+run 4s
+shot bought
+key x
+run 4s
+mark leave port
+key x
+run 3s
+shot wages
+key o
+run 3s
+key enter
+run 4s
+shot orbit_again
+key l
+run 4s
+shot left_orbit
+quit

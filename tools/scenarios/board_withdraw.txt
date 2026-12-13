@@ -1,0 +1,89 @@
+# [DR-1.0.1 #350] TA-1.0.1.11 §8 (AD-15; C4:AD-12's pattern; CP_350 §2 D-5): the sweep's variant board_withdraw, a
+# boarding that ends by parley: OTC's SUGGEST BOTH WITHDRAW, accepted, gives result 5, and SF3 starts in mode 5
+# (board_result_apply, then the enemy's tactic 4 and the "will not talk" flag), which no other scenario reaches. A
+# SAVE CURRENT GAME as P706 then holds what the fight left: the hit points, the crew's split, the enemy's crew.
+# boarding's start, with fixtures. The enemy's crew is one sailor, CREW 0, with 120 hit points, the other 29 dead:
+# our level sum is then above 20 times theirs, where the enemy accepts at once in 9 cases of 10 (SJ:game/
+# otc-negotiation.md; the clock is a minute past the default, whose roll is the tenth), and our squads, which act
+# before the first waiting officer, cannot kill him first. His dead have 0 hit points, so the hit points SF3 saves
+# for them are 0 whether or not OPCREW.CRW is purged (GD:PD-2). Three of our officers and three sailors are wounded
+# in DEFAULT.PTY and DEFAULT.CRW and not in S3 (TEMP.*), so a return that skipped the boarding's results would show;
+# none is downed (GD:PD-5).
+# The first waiting figure is an officer of ours: PARLAY (P), then S. Both runs use this file: the original's --fast
+# recording and the port's replay; any edit, a comment's included, needs a new recording (CP_197 R-6).
+description OTC boarding fight: SUGGEST BOTH WITHDRAW accepted, the exec back to SF3 (mode 5), SAVE
+exe OTC
+args 6384548 1 1 0
+clock 08:01:00 06-01-1993
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+collect P706.* DEFAULT.NAM OPCREW.CRW TTEMP.CRW
+field DEFAULT.PTY records[0].hp 30
+field DEFAULT.PTY records[1].hp 9
+field DEFAULT.PTY records[6].hp 20
+field DEFAULT.CRW records[2].hp 3
+field DEFAULT.CRW records[17].hp 5
+field DEFAULT.CRW records[29].hp 7
+field OPCREW.CRW records[0].hp 120
+field OPCREW.CRW records[0].hp_max 120
+field OPCREW.CRW records[1].hp 0
+field OPCREW.CRW records[2].hp 0
+field OPCREW.CRW records[3].hp 0
+field OPCREW.CRW records[4].hp 0
+field OPCREW.CRW records[5].hp 0
+field OPCREW.CRW records[6].hp 0
+field OPCREW.CRW records[7].hp 0
+field OPCREW.CRW records[8].hp 0
+field OPCREW.CRW records[9].hp 0
+field OPCREW.CRW records[10].hp 0
+field OPCREW.CRW records[11].hp 0
+field OPCREW.CRW records[12].hp 0
+field OPCREW.CRW records[13].hp 0
+field OPCREW.CRW records[14].hp 0
+field OPCREW.CRW records[15].hp 0
+field OPCREW.CRW records[16].hp 0
+field OPCREW.CRW records[17].hp 0
+field OPCREW.CRW records[18].hp 0
+field OPCREW.CRW records[19].hp 0
+field OPCREW.CRW records[20].hp 0
+field OPCREW.CRW records[21].hp 0
+field OPCREW.CRW records[22].hp 0
+field OPCREW.CRW records[23].hp 0
+field OPCREW.CRW records[24].hp 0
+field OPCREW.CRW records[25].hp 0
+field OPCREW.CRW records[26].hp 0
+field OPCREW.CRW records[27].hp 0
+field OPCREW.CRW records[28].hp 0
+field OPCREW.CRW records[29].hp 0
+run 14s
+shot deck
+key p
+run 2s
+shot parley
+key s
+run 2s
+shot accepted
+key enter
+until-exe SF3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 5 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 3s
+shot back_in_sf3
+mark save
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p706
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

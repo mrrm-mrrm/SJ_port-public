@@ -1,0 +1,10 @@
+# [DR-1.0.1 #195] TA-1.0.1.7 §4.7, TA-1.0.1.6 §4.9: the game-layer functions of the traced save_load that the
+# port has no counterpart for, left out of port_scenario.py's functions comparison (--except): the original's
+# main (sf3_main is the port's entry for it) and the list module (C2:AD-14); travel.except's seven names.
+main
+sf3_main
+list_init
+list_insert
+list_is_last
+list_find_name
+list_remove

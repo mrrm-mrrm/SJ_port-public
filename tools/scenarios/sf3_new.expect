@@ -1,0 +1,25 @@
+# [DR-1.0.1 #170] TA-1.0.1.6 §8, §4.9 (C4:AD-12's pattern): what the port's sf3_new run must leave, field for
+# field the original's. port_scenario.py checks it with tmp/oracle/sf3_new/port as the run folder (DIR); ../orig
+# beside it is the original's --fast run of tools/scenarios/sf3_new.txt (tmp/oracle/sf3_new/orig). No `run` line:
+# SJ_decomp's `savediff.py check --all` never reads this folder.
+# The changed files: none. Start mode 0 loads no save (game_loop never calls apply_start_mode for it:
+# SJ:exe-flow.md "SF3"), game_new only reads the current game (DEFAULT.PTY, DEFAULT.CRW through the census,
+# PREFS.DAT: SJ:game/sf3-encounters.md "The screen and a new game"), and the views write nothing. The
+# --fast recording's sandbox.changes confirms it.
+files
+
+# Every collected file present after the run, with no rule line: any field that differs from the original's
+# is unexpected.
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

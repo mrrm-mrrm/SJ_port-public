@@ -1,0 +1,20 @@
+# [DR-1.0.1 #287] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern; CP_285 R-3; CP_287 D-2): p704_restock's ART/STR6.INV
+# against p704_buy's, the purchase between them. SJ_decomp's p704_buy.expect holds these two pairs as
+# ../p704_restock/after/..., which resolves only in its traces/p704/<run> layout; the driver checks each run in
+# tmp/oracle/<name>/port, and --suite runs p704_buy before p704_restock (sorted names). So the pairs are checked
+# here, from p704_restock's run folder (DIR), with p704_buy's run of the same suite beside it (../../p704_buy/port).
+# No `run` line: SJ_decomp's `savediff.py check --all` never reads this folder.
+# files: the original's own changes (traces/p704/p704_restock/meta.json, sandbox.changes); the port's must equal them.
+files ART/STR6.INV CAPLOG.TMP DEFAULT.NAM DEFAULT.PTY P704BA.*
+
+pair after/ART/STR6.INV ../../p704_buy/port/after/ART/STR6.INV
+# the same weekly restock in both runs (inv_restock runs before the list): the purchase alone
+change fields.lines[0].count -1                     # 1 SHORT SWORD, the first listed line = file line 0
+
+pair before/ART/STR6.INV after/ART/STR6.INV
+# the weekly restock alone (g_week_updated): only counts change
+allow fields.lines[*].count
+same fields.header.*
+same fields.lines[*].id
+same fields.lines[*].chance
+same fields.lines[*].minimum

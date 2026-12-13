@@ -1,0 +1,29 @@
+# [DR-1.0.1 #168] TA-1.0.1.6 §4.9: the game-layer functions of the traced play that the port has no
+# counterpart for, left out of port_scenario.py's functions comparison (--except): travel's seven (the
+# original's main, sf3_main and the list module, C2:AD-14), sj_main, gui_deinit (C1:AD-9) and
+# copy_protection_check, which GD:PD-8 leaves out (C4:AD-6).
+main
+sf3_main
+list_init
+list_insert
+list_is_last
+list_find_name
+list_remove
+sj_main
+gui_deinit
+copy_protection_check
+# The functions only copy_protection_check runs (CP_168 D-2, P-4): first executed in trace_map.py's
+# functions of traces/p701/play (exe SJ) between copy_protection_check's first execution and the exec,
+# and absent from the port's PLAY GAME run of SJ (cp_esc's run 0); in the trace's order of first execution.
+xor_decode_record
+str_trim_right
+gui_input_box
+gui_button_create
+text_draw
+gui_input_draw
+gui_input_edit
+gui_input_handle
+# §4.9 as amended by #168 (CP_168 Q-1 (A), GD:PD-8): in the original, copy_protection_check's input box is
+# gui_controls_free's first caller; without the check its first call comes after title_menu_close.
+# intro still compares gui_controls_free in its order.
+gui_controls_free

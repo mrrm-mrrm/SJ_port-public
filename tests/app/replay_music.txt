@@ -1,0 +1,5 @@
+# [DR-1.0.1 #377] app.replay_music: the det entries' OTC with our type 2 plays song 0 from port time
+# 0 and waits with no Mel call; end 5 (280 ms, 33 services) finishes the replay, whose last sync
+# writes the song's event and end rows (coding plan CP_377 D-10, RP-1).
+start OTC 2 0 0
+end 5

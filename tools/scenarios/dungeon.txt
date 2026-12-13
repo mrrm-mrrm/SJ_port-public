@@ -1,0 +1,62 @@
+# P7.01 scenario "dungeon": the game's dungeon is the dwarven citadel, OTC's only two-level
+# deck map (DNG98.OML: levels 0 and -1, stairs, locked doors; enemy SHIP.type 99). OTC
+# started as SF3 starts it for the citadel: "6384548 1 99 100" (100: no talk). With more than
+# 10 enemy figures citadel_defenders_scatter moves the first 10 to level -1. Enemy crew and
+# TEMP.* fixtures as in "boarding". Turns end (E), then FLEE / DISENGAGE? OK, tried three
+# times; then the exec back to SF3 (mode 2).
+description OTC citadel fight (DNG98, two levels), turns, flee, the exec back to SF3
+exe OTC
+args 6384548 1 99 100
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+# [DR-1.0.1 #323] TA-1.0.1.10 §4.12, AD-14 (C4:AD-12's pattern): SJ_decomp's dungeon with this collect header;
+# no step changed. The five files are compared after the run in both programs, the `collect` header's after/
+# (CP_323 D-8): the original's at its quit in SF3, whose start mode 2 writes none of them, the port's at the
+# same quit since #348. TTEMP.CRW is the original's purged enemy crew, which the port renames onto
+# OPCREW.CRW (GD:PD-2). Both runs use this file: the original's --fast recording and the port's replay; any
+# edit, a comment's included, needs a new recording (CP_197 R-6).
+# [DR-1.0.1 #348] TA-1.0.1.11 §4.8, AD-5, AD-15: the collect gains what SF3 writes after the exec, DEFAULT.CRW
+# and DEFAULT.PTY (board_result_apply) and TEMP.* (start mode 2's deletes); both programs' after/ is at the
+# quit in SF3. Start mode 2 deletes the snapshot's TEMP.GSF and TEMP.SFI, the port's TEMP_SAVE.SAV whole
+# (AD-5), so the port's after/ holds no TEMP.* where the original's keeps TEMP.PTY (GD:PD-7).
+collect BOARD.CRW OPCREW.CRW TTEMP.CRW DEFAULT.PIM CREW.PIM DEFAULT.CRW DEFAULT.PTY TEMP.*
+run 8s
+shot citadel
+mark end turns
+key e
+run 2s
+key e
+run 2s
+key e
+run 2s
+key e
+run 2s
+shot turns
+key e
+run 2s
+key e
+run 2s
+key e
+run 2s
+key e
+run 3s
+shot more_turns
+mark flee
+key f
+run 1.5s
+key o
+run 3s
+key f
+run 1.5s
+key o
+run 3s
+key f
+run 1.5s
+key o
+until-exe SF3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 3s
+shot back_in_sf3
+quit

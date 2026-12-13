@@ -1,0 +1,6 @@
+; [DR-1.0.1 #368] nukedopl3.dll's exports: the three functions the port calls (TA-1.0.1.12 AD-15).
+LIBRARY nukedopl3
+EXPORTS
+    OPL3_Reset
+    OPL3_WriteReg
+    OPL3_Generate

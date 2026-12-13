@@ -1,0 +1,61 @@
+# P7.04 lead (LOCATIONS.md "Quirks", P4.06/P5.55): shop_buy lists only the .inv lines with a count, but
+# inv_stock_update lowers the file's lines 0, 1, 2 ... by the pieces bought per *listed* line.
+# Run untraced and deterministic: python tools/dosbox_trace.py --fast tools/scenarios/p704_stock.txt
+#   --out traces/p704/p704_stock; check: python tools/savediff.py check tools/scenarios/p704_stock.expect
+# A fixture copy of ALDUR'S QUALITY WEAPONS' stock (ART/STR6.INV) with line 0 (25 SHORT SWORDs) at count 0,
+# so the first listed line is line 1 (4 BROAD SWORDs); Waterdeep's week and month dates set to day 0 in the
+# save (load_game rewrites PORT30.ROL from S3.SFI's copy, so the fixture goes there), so docking runs no
+# weekly update and the shop no restock (inv_restock needs g_week_updated). As in
+# "port_shopping": a course to TORIL, DOCK AT WATERDEEP, the taxes window (EXIT), the store, BUY,
+# TESTER, ADD the first listed line (no mouse: the first row stays selected), OK; EXIT THE STORE, quit.
+description SF3 shop: buy the first listed line of a stock whose line 0 is empty (the stock-update quirk; fixtures)
+exe SF3
+args 6384548 3
+nam S3
+# the navigator's bridge level set to 10, as in p704_buy: the course error cannot make the trip miss Toril
+field S3.PTY trailer.position_level[4] 10
+field ART/STR6.INV fields.lines[0].count 0
+field S3.SFI fields.ports[3].week_day 0
+field S3.SFI fields.ports[3].month_day 0
+collect DEFAULT.PIM PORT30.ROL CAPLOG.* ART/STR6.INV
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+until SF3 DGROUP:8B1A != 0 max 60s step 0.5s
+run 3s
+mark dock
+key w
+run 5s
+shot taxes
+key x
+run 4s
+mark weapons shop
+key w
+run 4s
+key b
+run 3s
+key o
+run 4s
+shot buy_list
+key a
+run 1.5s
+key o
+run 4s
+shot bought
+key x
+run 4s
+shot port
+quit

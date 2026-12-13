@@ -1,0 +1,69 @@
+# P7.04 control run for "p704_buy": the same keys up to the weapons shop's list (so the same weekly restock:
+# inv_restock runs when shop_buy opens the file, before the list), then ESC (CANCEL) instead of ADD and OK.
+# Its ART/STR6.INV against p704_buy's separates the purchase (inv_stock_update) from the restock.
+# Run: python tools/dosbox_trace.py --fast tools/scenarios/p704_restock.txt --out traces/p704/p704_restock
+description SF3: p704_buy up to the shop's list, then CANCEL (ESC): the weekly restock without the purchase
+exe SF3
+args 6384548 3
+nam S3
+# the navigator's bridge level (PARTY.position_level[4], 5 in S3) set to 10: course_apply_nav_error then
+# errs only on 6 % of its rolls instead of 30 %, and an error made this short trip miss Toril (77 deg)
+field S3.PTY trailer.position_level[4] 10
+collect ART/STR6.INV DEFAULT.PIM
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark save P704BA
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p704ba
+run 1s
+shot save_a_dialog
+key enter
+run 1s
+key o
+run 6s
+shot saved_a
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+key x
+run 1.5s
+key s
+until SF3 DGROUP:8B1A != 0 max 60s step 0.5s
+run 3s
+shot orbit
+mark dock
+key w
+run 5s
+shot taxes
+key x
+run 4s
+shot port
+mark weapons shop
+key w
+run 4s
+key b
+run 3s
+shot shopper
+key o
+run 4s
+shot buy_list
+key esc
+run 3s
+shot cancelled
+quit

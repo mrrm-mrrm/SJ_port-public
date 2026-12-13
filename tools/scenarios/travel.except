@@ -1,0 +1,10 @@
+# [DR-1.0.1 #168] TA-1.0.1.6 §4.9: the game-layer functions of the traced travel that the port has no
+# counterpart for, left out of port_scenario.py's functions comparison (--except): the original's main
+# (sf3_main is the port's entry for it, as sj_main is SJ's) and the list module (C2:AD-14).
+main
+sf3_main
+list_init
+list_insert
+list_is_last
+list_find_name
+list_remove

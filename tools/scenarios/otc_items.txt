@@ -1,0 +1,84 @@
+# [DR-1.0.1 #325] TA-1.0.1.10 §8 (AD-14; C4:AD-12's pattern; CP_325 D-4 to D-8): the sweep's variant otc_items.
+# boarding's start (its header without the collect) with four items given to three mages and a cleric, used in
+# round 1.
+# The fixtures (D-8): DEFAULT.PIM holds each officer's 16 item records (officer i at record 16 i), and the fight
+# reads an item's rules from ITEMS.ITM by its id (combat_item_read); each mage's sixth slot, unused, gets an id
+# and its charges, and DEFAULT.PTY's item_ids the same id:
+# - NORY GREYBEARD (officer 5, record 85): 83, the MAGIC MISSILE WAND, 40 charges: an enemy, range 12;
+# - MORAN SILVERLEAF (officer 3, record 53): 88, the POTION OF HEALING, 1 charge: herself (range 0);
+# - MELCAR THE WISE (officer 4, record 69): 63, the WAND OF FIRE, 40 charges: a cell, range 16 (a fireball);
+# - LORIC BRIGHTSHIELD (officer 2, record 40, his ninth slot): 93, the BOOTS OF SPEED (no charges): himself, haste.
+# Each is its owner's one usable item, so USE's list holds it alone and OK takes row 0 (no keypad key, CP_197
+# D-3); the target is the search's (5 selects it). No item of theirs is lightning (GD:PD-90) or frost
+# (GD:PD-91), and the sailors the fireball reaches are fighters (no thief's save, GD:PD-27). The scenario quits
+# at SOPA SWIFTFINGERS' turn, before any exec (D-5: no collect). Every key that ends a turn waits 3 s for a waiting
+# figure, 6 s when our squads (ai 1) act before the next one (D-6). Both runs use this file: the original's
+# --fast recording and the port's replay; any edit, a comment's included, needs a new recording (CP_197 R-6).
+description OTC boarding fight's USE: a MAGIC MISSILE WAND, a POTION OF HEALING, a WAND OF FIRE and BOOTS OF SPEED
+exe OTC
+args 6384548 1 1 0
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+field DEFAULT.PIM records[85].id 83
+field DEFAULT.PIM records[85].charges 40
+field DEFAULT.PTY records[5].item_ids[5] 83
+field DEFAULT.PIM records[53].id 88
+field DEFAULT.PIM records[53].charges 1
+field DEFAULT.PTY records[3].item_ids[5] 88
+field DEFAULT.PIM records[69].id 63
+field DEFAULT.PIM records[69].charges 40
+field DEFAULT.PTY records[4].item_ids[5] 63
+field DEFAULT.PIM records[40].id 93
+field DEFAULT.PTY records[2].item_ids[8] 93
+run 8s
+shot deck
+key e
+run 6s
+key e
+run 3s
+key e
+run 6s
+shot nory
+key u
+run 2s
+shot nory_items
+key o
+run 2s
+shot nory_target
+key 5
+run 5s
+shot missile
+key e
+run 3s
+key e
+run 3s
+key e
+run 6s
+shot moran
+key u
+run 2s
+shot moran_items
+key o
+run 4s
+shot potion
+key u
+run 2s
+shot melcar_items
+key o
+run 2s
+shot melcar_target
+key 5
+run 6s
+shot fireball
+key e
+run 3s
+shot loric
+key u
+run 2s
+shot loric_items
+key o
+run 4s
+shot haste
+quit

@@ -1,0 +1,49 @@
+# [DR-1.0.1 #116] C4 oracle sweep (TA-1.0.1.4 §8, AD-12): captain creation of a male neutral-evil dwarf
+# FIGHTER on the leap day 02-29-1996. An evil captain makes captain_create roll the officers' alignments
+# (crew_alignment_roll; its ranger and paladin become fighters); a dwarf fighter can have exceptional
+# strength. The sheet (OK), the story, ESC 5 s after it (as captain_seed). Never P at the title menu.
+description SJ captain creation, sweep #116: FIGHTER/NE/DWARF/MALE; clock 14:22:11 02-29-1996
+exe SJ
+clock 14:22:11 02-29-1996
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark create captain
+key c
+run 3s
+shot warning
+key e
+run 4s
+shot class
+key f
+run 3s
+shot alignment
+key 8
+run 3s
+shot race
+key d
+run 3s
+shot sex
+key m
+run 3s
+shot name
+ctrl x
+type tracer
+key enter
+run 10s
+shot sheet
+key o
+run 6s
+shot story
+key enter
+run 5s
+shot title_again
+mark escape at the title menu
+key esc
+exit 20s

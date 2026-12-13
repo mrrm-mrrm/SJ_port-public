@@ -1,0 +1,37 @@
+# [DR-1.0.1 #325] TA-1.0.1.10 §8, AD-14 (CP_325 D-1): boarding_paced's expectations, boarding.expect's lines rule for
+# rule (T-8.1's, CP_323 D-6-D-9). The run folder is tmp/oracle/boarding_paced/port; ../orig is the original's --fast
+# run of boarding_paced.txt. No `run` line. BOARD.CRW and the enemy's crew take no rule: the turns are the same in both
+# programs, so every field is the original's.
+# [DR-1.0.1 #348] TA-1.0.1.11 §4.8: boarding.expect's lines as #348 extends them, since both runs now end in SF3 at
+# boarding's `back_in_sf3`: the port's seven changed files (OTC's BOARD.CRW, GD:PD-6's DEFAULT.PIM and CREW.PIM,
+# GD:PD-2's OPCREW.CRW against the original's TTEMP.CRW, AD-5's deleted TEMP.*), and board_result_apply's DEFAULT.CRW
+# and DEFAULT.PTY with GD:PD-3's fields. The original's recording is C11's sweep's (CP_348 R-1).
+files BOARD.CRW CREW.PIM DEFAULT.PIM OPCREW.CRW TEMP.GSF TEMP.PTY TEMP.SFI
+
+# BOARD.CRW and the enemy's crew take no rule: a field that differs is unexpected, and the fight's frame-dependent
+# turns (hits, conditions, deaths) are the driver's frame-count rule's (U:AD-26, AD-14). The original's PIMs are
+# the sandbox's (it writes none), so the port's write-back shows as `change` rules: one that stopped is "missing".
+pair ../orig/after/BOARD.CRW after/BOARD.CRW
+pair ../orig/after/CREW.PIM after/CREW.PIM
+change records[*].flags 0 -> 64  # GD:PD-6 (TA AD-8): each living sailor's items written back with the 40h the fight sets; the original writes nothing
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+change records[*].quantity +1..+9  # GD:PD-6, GD:Q-51: the officers' arrows, bolts and sling stones at the fight's refill (15-19), none spent (the scenario's officers only end their turns); the original writes nothing
+pair ../orig/after/TTEMP.CRW after/OPCREW.CRW
+
+# [DR-1.0.1 #348] board_result_apply's two files (GD:PD-3, AC-17): every field but D3's list comes back as the fight
+# left it, in both programs. D3's list takes `allow`, not `change`: these turns leave the port's records as SF3's
+# (CP_348 P-3), and a field equal in both programs must not be "missing".
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+allow records[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].hp_max  # GD:PD-3: a sailor's hp_max of 0 keeps SF3's 0; the original copies OTC's
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+allow records[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].item_ids[*]  # GD:PD-3: the officers' items keep SF3's; the original copies OTC's

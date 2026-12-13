@@ -1,0 +1,83 @@
+# [DR-1.0.1 #197] C7's oracle sweep, variant V-2 (TA-1.0.1.7 §8 as amended; CP_197 §2): the file requester by
+# keys in SAVE CURRENT GAME on S3, started as travel: "FILE EXISTS, OVERWRITE?" (FILE starts as S1.GSF)
+# answered NO; "Invalid file name"; then PATH typed: "Invalid path name", "Path not found", C:\SPELLJAM\ART and
+# its ..PARENT back; then the save as P703. No arrow, Home or End key: inside the requester they are keypad
+# keys, which Num Lock turns into digits (CP_197 §2 D-3). No visit to the root: under DOSBox-X the original's
+# C: lists . and .. like any folder, so its root shows ..PARENT above SPELLJAM (DIR), where the port's shows
+# SPELLJAM (DIR) alone, as a DOS root (CP_197 §7 F-1). Both runs use this file: the original's --fast
+# recording and the port's replay.
+description SF3 file requester by keys: overwrite NO, a bad name, PATH, save P703
+exe SF3
+args 6384548 3
+nam S3
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* P703.*
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark save requester
+key f1
+run 1.5s
+key s
+run 3s
+mark FILE EXISTS, OVERWRITE? answered NO
+key o
+run 1.5s
+shot overwrite_question
+key n
+run 1.5s
+shot overwrite_no
+mark Invalid file name
+key f
+run 1s
+ctrl x
+type toolongname
+run 1s
+key enter
+run 1.5s
+shot invalid_name
+key enter
+run 1s
+ctrl x
+type p703
+run 1s
+key enter
+run 1s
+shot file_p703
+# after a PATH commit ESC would return the empty name (SJ:game/sf3-disk.md#Quirks): no ESC from here on
+mark Invalid path name
+key p
+run 1s
+ctrl x
+type c:\spelljammer
+run 1s
+key enter
+run 1.5s
+shot invalid_path
+key enter
+run 1s
+mark Path not found
+ctrl x
+type c:\spelljam\nosuch
+run 1s
+key enter
+run 1.5s
+shot path_not_found
+key enter
+run 1s
+mark PATH C:\SPELLJAM\ART
+ctrl x
+type c:\spelljam\art
+run 1s
+key enter
+run 2s
+shot path_art
+mark ..PARENT back and the save
+key enter
+run 2s
+shot path_parent
+key o
+run 6s
+shot saved
+quit

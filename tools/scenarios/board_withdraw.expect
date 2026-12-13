@@ -1,0 +1,35 @@
+# [DR-1.0.1 #350] TA-1.0.1.11 §8, AD-15 (C4:AD-12's pattern, laid out as boarding.expect): what the port's
+# board_withdraw run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/board_withdraw/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/board_withdraw.txt, C11's sweep's (T-5.1). No `run` line.
+# The changed files: boarding's seven, DEFAULT.PTY (the crew's new split) and the SAVE's four.
+# The rules are predictions the recording corrects (CP_323 R-2). Frame counters in the GSF (the enemy's helm frame,
+# the tactic's time, the weapon blink) take no rule: they are the driver's frame-count rule's (U§4.11).
+files BOARD.CRW CREW.PIM DEFAULT.NAM DEFAULT.PIM DEFAULT.PTY OPCREW.CRW P706.GSF P706.PTY P706.SFI TEMP.GSF TEMP.PTY TEMP.SFI
+
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+allow fields.name_tail  # GD:PD-13: the port's record ends at the name; the original's bytes after it are leftovers
+# The enemy's crew: the one sailor left, with the hit points our squads' shots left him.
+pair ../orig/after/TTEMP.CRW after/OPCREW.CRW
+# Start mode 5 in the save: flags bit 1, the enemy's tactic 4, the crew's hit points and split.
+pair ../orig/after/P706.GSF after/P706.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+pair ../orig/after/P706.PTY after/P706.PTY
+allow records[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].item_ids[*]  # GD:PD-3: the officers' items keep SF3's; the original copies OTC's
+pair ../orig/after/P706.SFI after/P706.SFI
+allow fields.crew[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow fields.crew[*].hp_max  # GD:PD-3: a sailor's hp_max of 0 keeps SF3's 0; the original copies OTC's
+allow fields.opcrew*  # GD:PD-2: the port's purged crew holds its one living sailor, the original's all 30; the pair above compares him
+change fields.crew_items[*].flags 0 -> 64  # GD:PD-6 (TA-1.0.1.10 AD-8): each living sailor's items written back with the 40h the fight sets; the original writes nothing
+change fields.party_items[*].quantity +1..+9  # GD:PD-6, GD:Q-51: the officers' arrows, bolts and sling stones at the fight's refill; the original writes nothing

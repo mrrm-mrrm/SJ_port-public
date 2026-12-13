@@ -1,0 +1,58 @@
+# [DR-1.0.1 #116] C4 oracle sweep (TA-1.0.1.4 §8, AD-12): captain creation of a male chaotic-good half-elf
+# RANGER on a summer clock of another year (daylight saving): char_roll's ranger minimums (STR 13, INT 13,
+# CON 14, WIS 14, DEX 13) and d10 hit dice. Chaotic evil is pressed on the alignment screen first and dwarf
+# on the race screen first: neither is open to a ranger. The sheet (OK), the story, ESC 5 s after it (as
+# captain_seed). Never P at the title menu.
+description SJ captain creation, sweep #116: RANGER/CG/HALF ELF/MALE; clock 09:15:00 07-04-1995
+exe SJ
+clock 09:15:00 07-04-1995
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark create captain
+key c
+run 3s
+shot warning
+key e
+run 4s
+shot class
+key r
+run 3s
+shot alignment
+mark chaotic evil is not an alignment for a ranger
+key 9
+run 2s
+shot alignment_ce
+key 3
+run 3s
+shot race
+mark dwarf is not a race for a ranger
+key d
+run 2s
+shot race_dwarf
+key f
+run 3s
+shot sex
+key m
+run 3s
+shot name
+ctrl x
+type tracer
+key enter
+run 10s
+shot sheet
+key o
+run 6s
+shot story
+key enter
+run 5s
+shot title_again
+mark escape at the title menu
+key esc
+exit 20s

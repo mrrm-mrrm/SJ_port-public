@@ -1,0 +1,14 @@
+# [DR-1.0.1 #323] TA-1.0.1.10 §4.12 (as captain.except): the game-layer functions of the traced dungeon that the port
+# has no counterpart for, left out of port_scenario.py's functions comparison (--except): the original's main
+# (otc_main is the port's entry for it), gui_deinit (C1:AD-9) and the list module's functions the traced OTC run
+# lists (C2:AD-14), in its first-execution order (CP_323 P-2).
+# [DR-1.0.1 #348] TA-1.0.1.11 §4.8: sf3_main is the port's entry for the SF3 run's main, as otc_main for OTC's.
+main
+otc_main
+sf3_main
+gui_deinit
+list_init
+list_insert
+list_is_last
+list_remove
+list_find_name

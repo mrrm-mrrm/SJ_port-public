@@ -1,0 +1,40 @@
+# [DR-1.0.1 #285] TA-1.0.1.9 §8 (AD-11; C4:AD-12's pattern, laid out as crew_screens.expect): what the port's
+# port_tavern run must leave, field for field the original's. port_scenario.py checks it with
+# tmp/oracle/port_tavern/port as the run folder (DIR); ../orig beside it is the original's --fast run of
+# tools/scenarios/port_tavern.txt, recorded in C9's sweep batch (T-8.1). No `run` line: SJ_decomp's
+# `savediff.py check --all` never reads this folder.
+# The changed files (CP_285 P-4): PORT30.ROL as in port_town; CAPLOG.LOG the docking's line; the hire appends
+# four sailors to DEFAULT.CRW and their items to CREW.PIM, and the gold is the party's (DEFAULT.PTY); SAVE
+# CURRENT GAME as P722 writes the save's three files (the mission among them) and DEFAULT.NAM.
+# The drawn amounts (the new sailors' rolls, the reward, the next week's mission) depend on the stream's place
+# after the travel, so they fall under the driver's frame-count rule (TA-1.0.1.9 §7; TA-1.0.1 §4.11, AD-26). The
+# predictions are confirmed or corrected by the recording (CP_285 R-2).
+files CAPLOG.LOG CREW.PIM DEFAULT.CRW DEFAULT.NAM DEFAULT.PTY P722.GSF P722.PTY P722.SFI PORT30.ROL
+
+# Every collected file present after the run: the thirteen the four C6 globs collect from the sandbox, and
+# the save P722's three. Four pairs take rules;
+# on the other twelve any field that differs from the original's is unexpected.
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+pair ../orig/after/CREW.PIM after/CREW.PIM
+change records[*].id  # GD:PD-44: the 30 kept sailors keep their items; the original gives every sailor the last hire's
+allow records[*]*  # GD:PD-44: the rest of each item record that differs
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+pair ../orig/after/DEFAULT.NAM after/DEFAULT.NAM
+allow fields.name_tail  # GD:PD-13: the port's record ends at the name; the original's bytes after it are leftovers
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+pair ../orig/after/P722.GSF after/P722.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+pair ../orig/after/P722.PTY after/P722.PTY
+pair ../orig/after/P722.SFI after/P722.SFI
+change fields.crew_items[*].id  # GD:PD-44: the save's copy of CREW.PIM
+allow fields.crew_items[*]*  # GD:PD-44: the rest of each item record that differs
+pair ../orig/after/PORT10.ROL after/PORT10.ROL
+pair ../orig/after/PORT20.ROL after/PORT20.ROL
+pair ../orig/after/PORT21.ROL after/PORT21.ROL
+pair ../orig/after/PORT30.ROL after/PORT30.ROL
+pair ../orig/after/PORT60.ROL after/PORT60.ROL
+pair ../orig/after/PORT70.ROL after/PORT70.ROL

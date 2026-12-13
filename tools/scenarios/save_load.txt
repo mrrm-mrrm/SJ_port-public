@@ -1,0 +1,47 @@
+# P7.01 scenario "save_load": SF3 started on the save S3; DISK (F1) SAVE CURRENT GAME as P701
+# (the FILE field cleared with Ctrl+X, typed, Enter, OK), then DISK LOAD A SAVED GAME P701.
+# The run's sandbox copy gets P701.GSF/.PTY/.SFI and DEFAULT.NAM; work/game is not touched.
+description SF3 save (F1 S, P701) and load (F1 L, P701)
+exe SF3
+args 6384548 3
+nam S3
+# [DR-1.0.1 #195] TA-1.0.1.7 §4.7 (C4:AD-12's pattern): SJ_decomp's save_load with this collect header; no step
+# changed and no fixture added. Both runs use this file: the original's --fast recording and the port's replay.
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.* P701.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark save
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p701
+run 1s
+shot save_dialog
+key enter
+run 1s
+key o
+run 6s
+shot saved
+mark load
+key f1
+run 1.5s
+key l
+run 3s
+key f
+run 1s
+ctrl x
+type p701
+run 1s
+shot load_dialog
+key enter
+run 1s
+key o
+run 8s
+shot loaded
+quit

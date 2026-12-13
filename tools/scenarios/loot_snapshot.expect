@@ -1,0 +1,65 @@
+# [DR-1.0.1 #348] TA-1.0.1.11 §4.8, §8, AD-5, AD-15 (C4:AD-12's pattern, laid out as combat_snapshot.expect): what
+# the port's loot_snapshot run must leave, field for field the original's, at its three collects. port_scenario.py
+# checks it with tmp/oracle/loot_snapshot/port as the run folder (DIR); ../orig beside it is the original's --fast run
+# of tools/scenarios/loot_snapshot.txt, C11's sweep's (T-5.1). No `run` line. The pairs and rules are predictions
+# the recording corrects (CP_323 R-2, CP_348 R-1); they answer grapple_loot's hand-off checks (REQ:FR-11, FR-17,
+# FR-20) which the port's run of grapple_loot cannot reach (C8:AD-20).
+# The changed files are the port's (CP_348 P-1): GRAPPLE's board_enemy_ship moves " Boarded enemy ship!" into
+# CAPLOG.LOG (GD:PD-4) and gives DEFAULT.PTY the encounter's crew; OTC writes BOARD.CRW, the write-back CREW.PIM and
+# DEFAULT.PIM (GD:PD-6) and the purge OPCREW.CRW (GD:PD-2); start mode 4 deletes the snapshot whole (AD-5) and the
+# loot keeps its items in DEFAULT.PIM. The original keeps TEMP.PTY and writes TTEMP.CRW, leftovers GD:PD-7 and
+# GD:PD-2 remove, so its after/ has files this list does not name. No OP.CRG exists in either program (CP_348 R-3).
+# GET CARGO's "NONE" on that empty hold may be in the original's other colour (GD:PD-96): the sweep reports a
+# difference in that word's colour alone as GD:PD-96's and files no Bug (TA-1.0.1.11 §8).
+files BOARD.CRW CAPLOG.LOG CREW.PIM DEFAULT.PIM DEFAULT.PTY OPCREW.CRW
+
+# at_otc/: E2's hand-off at the exec of OTC (REQ:FR-17, FR-20): the snapshot's three files, the log and the crew.
+# OPCREW.CRW is the sandbox's copy of S3.PTY (count 0), which savediff cannot decode as a CRW: no pair reads it.
+pair ../orig/at_otc/TEMP.GSF at_otc/TEMP.GSF
+noise save view
+allow fields.game.ship.party  # C5:AD-9: the running program's far pointers
+allow fields.game.ship.weapons  # C5:AD-9: the running program's far pointers
+allow fields.game.enemy.weapons  # TA-1.0.1.8 §4.8: the port keeps the save's four bytes (CP_226 D-3)
+allow fields.dgroup.enemy_sprite_top  # GD:PD-75: no sun or planet in view, so the original's value is undefined
+pair ../orig/at_otc/TEMP.PTY at_otc/TEMP.PTY
+pair ../orig/at_otc/TEMP.SFI at_otc/TEMP.SFI
+allow fields.caplog  # GD:PD-4: the port's log holds the boarding's line the original deletes with CAPLOG.TMP
+pair ../orig/at_otc/CAPLOG.LOG at_otc/CAPLOG.LOG
+allow fields.text  # GD:PD-4: the port's log holds the boarding's line the original deletes with CAPLOG.TMP
+pair ../orig/at_otc/DEFAULT.CRW at_otc/DEFAULT.CRW
+pair ../orig/at_otc/DEFAULT.PTY at_otc/DEFAULT.PTY
+
+# at_sf3/: OTC's results at the exec of SF3 (REQ:FR-11): BOARD.CRW, the purged enemy crew (the original's
+# TTEMP.CRW, the port's OPCREW.CRW: GD:PD-2) and GD:PD-6's write-back.
+pair ../orig/at_sf3/BOARD.CRW at_sf3/BOARD.CRW
+pair ../orig/at_sf3/TTEMP.CRW at_sf3/OPCREW.CRW
+pair ../orig/at_sf3/CREW.PIM at_sf3/CREW.PIM
+change records[*].flags 0 -> 64  # GD:PD-6 (TA-1.0.1.10 AD-8): each living sailor's items written back with the 40h the fight sets; the original writes nothing
+pair ../orig/at_sf3/DEFAULT.PIM at_sf3/DEFAULT.PIM
+change records[*].quantity +1..+9  # GD:PD-6, GD:Q-51: the officers' arrows, bolts and sling stones at the fight's refill; the original writes nothing
+
+# after/: the loot's end in SF3: board_result_apply's files with GD:PD-3's fields, the write-back and the kept
+# items, the cargo (GET CARGO's EXIT on an empty hold: none taken) and the log.
+pair ../orig/after/BOARD.CRW after/BOARD.CRW
+pair ../orig/after/TTEMP.CRW after/OPCREW.CRW
+pair ../orig/after/DEFAULT.CRW after/DEFAULT.CRW
+allow records[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].hp_max  # GD:PD-3: a sailor's hp_max of 0 keeps SF3's 0; the original copies OTC's
+pair ../orig/after/DEFAULT.PTY after/DEFAULT.PTY
+allow records[*].spell_lock  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ai  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].ac_bonus  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].save_bonus[*]  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].thac0  # GD:PD-3: a field OTC sets for the fight only keeps SF3's value; the original copies OTC's record whole
+allow records[*].item_ids[*]  # GD:PD-3: the officers' items keep SF3's; the original copies OTC's
+pair ../orig/after/DEFAULT.PIM after/DEFAULT.PIM
+change records[*].quantity +1..+9  # GD:PD-6, GD:Q-51: the officers' arrows, bolts and sling stones at the fight's refill; the original writes nothing
+pair ../orig/after/CREW.PIM after/CREW.PIM
+change records[*].flags 0 -> 64  # GD:PD-6 (TA-1.0.1.10 AD-8): each living sailor's items written back with the 40h the fight sets; the original writes nothing
+pair ../orig/after/DEFAULT.CRG after/DEFAULT.CRG
+pair ../orig/after/CAPLOG.LOG after/CAPLOG.LOG
+allow fields.text  # GD:PD-4: the port's log holds the boarding's line the original deletes with CAPLOG.TMP

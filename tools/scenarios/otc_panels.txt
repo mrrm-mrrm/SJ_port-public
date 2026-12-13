@@ -1,0 +1,164 @@
+# [DR-1.0.1 #325] TA-1.0.1.10 §8 (AD-14; C4:AD-12's pattern; CP_325 D-4 to D-7): the sweep's variant otc_panels.
+# boarding's start (its header without the collect), then the main panel's actions in round 1's first turns.
+# CREW 23 (the enemy's first figure, which the player also moves: OPCREW.CRW's sailors have ai 0) VIEWs itself
+# ("5 CREW 23"), walks in seven directions and goes BACK. NORY GREYBEARD: PREFS; TALK, DEMAND SURRENDER, "I
+# DEMAND YOUR SURRENDER" answered NO; VIEW of her sheet and of CREW 0's squad; USE ("YOU HAVE NO USABLE ITEMS."); CAST
+# (an empty list) and EXIT; ATTACK's target cursor in all eight directions, then "NO TARGET SELECTED, DONE?" NO and
+# EXIT; QUICK, refused; four moves to the enemy, the last a bump that opens the target on CREW 1, and a QUARTERSTAFF
+# blow. CREW 8 DEFENDs; CREW 18 GUARDs; CREW 7 WAITs; the scenario quits at MORAN SILVERLEAF's turn, before any
+# exec (D-5: no collect).
+# Every key that ends a turn waits 3 s for a waiting figure, 6 s when our squads (ai 1) act before the next one
+# (D-6): an END sent while the computer acts is dropped, and boarding's own 2 s lost one in the traced original.
+# The arrows reach kbd_isr's own handling (passthrough 0 in the fight loop, SJ:platform/input.md), never the
+# BIOS; no list is moved (CP_197 D-3). Both runs use this file: the original's --fast recording and the port's
+# replay; any edit, a comment's included, needs a new recording (CP_197 R-6).
+description OTC boarding fight's panels: VIEW, PREFS, TALK, USE, CAST, the target cursor, QUICK, moves and a blow, BACK, DEFEND, GUARD, WAIT
+exe OTC
+args 6384548 1 1 0
+copy DEFAULT.CRW OPCREW.CRW
+copy S3.GSF TEMP.GSF
+copy S3.PTY TEMP.PTY
+copy S3.SFI TEMP.SFI
+run 8s
+shot deck
+key v
+run 2s
+key 5
+run 2s
+shot enemy_info
+key enter
+run 2s
+key esc
+run 2s
+key up
+run 1s
+key down
+run 1s
+key right
+run 1s
+key left
+run 1s
+key 3
+run 2s
+key 7
+run 2s
+key down
+run 1s
+key right
+run 1s
+key 1
+run 2s
+shot walked
+key b
+run 2s
+shot back
+key e
+run 6s
+key e
+run 3s
+key e
+run 6s
+shot nory
+key r
+run 2s
+shot prefs
+key x
+run 2s
+key p
+run 2s
+shot parley
+key d
+run 3s
+shot demand
+key n
+run 3s
+key v
+run 2s
+key 5
+run 3s
+shot sheet
+key x
+run 2s
+key 6
+run 1s
+key 6
+run 1s
+key 6
+run 1s
+key 5
+run 2s
+shot squad
+key o
+run 2s
+key esc
+run 2s
+key u
+run 2s
+shot no_items
+key enter
+run 2s
+key c
+run 2s
+shot spells
+key x
+run 2s
+key a
+run 2s
+key 2
+run 1s
+key 6
+run 1s
+key 8
+run 1s
+key 4
+run 1s
+key 4
+run 1s
+key 3
+run 1s
+key 9
+run 1s
+key 1
+run 1s
+key 7
+run 1s
+shot cursor
+key 5
+run 2s
+shot no_target
+key n
+run 2s
+key x
+run 2s
+key q
+run 2s
+key 5
+run 2s
+shot quick
+key n
+run 2s
+key esc
+run 2s
+key down
+run 1s
+key down
+run 1s
+key right
+run 1s
+key 3
+run 2s
+shot moved
+key 1
+run 2s
+shot bump
+key 5
+run 4s
+shot blow
+key d
+run 3s
+key g
+run 3s
+key w
+run 6s
+shot moran
+quit

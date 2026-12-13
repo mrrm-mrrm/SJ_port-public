@@ -1,0 +1,23 @@
+# [DR-1.0.1 #46] app.replay_det_a and _b: the determinism script (coding plan CP_46 §4, Process
+# CTests), run by test_app_replay with its det entries; tests/app/check_replay.cmake's det case
+# holds what it must write.
+start SJ
+clock 21:30:15 12-31-1993
+at 0 keydown 2C
+at 0 shot t0
+at 1 keyup 2C
+at 3 keydown 2A
+at 4 keydown 1E
+at 5 keyup 1E
+at 6 keyup 2A
+at 10 shot sj_drawn
+at 10 collect mid
+at 25 shot late
+sync 1 40
+at 40 shot at_sync
+at 45 key 39
+sync 2 50
+at 60 shot otc
+sync 3 70
+at 70 shot final
+end 70

@@ -1,0 +1,45 @@
+# P7.01 scenario "travel": SF3 started directly (start mode 3) on the save S3 (TESTER in
+# wildspace near Toril, P4.11); NAVIGATE: a course to TORIL (SET NEW COURSE x3 on the inner
+# planets), SPELLJAM TO DESTINATION, the jam modes down to arrival, the orbit menu, LEAVE ORBIT.
+description SF3 navigation: course to TORIL, spelljamming, arrival in orbit, leave orbit
+exe SF3
+args 6384548 3
+nam S3
+# [DR-1.0.1 #170] TA-1.0.1.6 §8, §4.9 (C4:AD-12's pattern): SJ_decomp's travel with this collect header; no
+# step changed. Both runs use this file: the original's --fast recording and the port's replay.
+# [DR-1.0.1 #205] TA-1.0.1.6 §8 as amended (CP_197 §2 D-5): no shot after X leaves the map, where the
+# navigator's roll sets the course (its heading in the text window, the arrival or none); the steps stay
+# SJ_decomp's, so the port still docks and leaves orbit for the functions comparison and the pairs.
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+key n
+run 1s
+key n
+run 1s
+key n
+run 1s
+shot course_toril
+key x
+run 1.5s
+mark spelljam to destination
+key s
+run 3s
+# [#205] no `shot spelljamming`: the course's heading shows in the text window (CP_170 F-6)
+# docking at the planet (g_docking, DGROUP:8B1A) opens the orbit menu
+until SF3 DGROUP:8B1A != 0 max 40s step 0.5s
+run 3s
+# [#205] no `shot orbit`: the --fast recording never docked (CP_170 F-3), the port does
+mark leave orbit
+key l
+run 4s
+# [#205] no `shot left_orbit`, for the same reason
+quit

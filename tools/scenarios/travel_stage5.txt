@@ -1,0 +1,67 @@
+# [DR-1.0.1 #170] C6 oracle sweep (TA-1.0.1.6 §8): story stage 5's arrival with the sceptre, from fixtures on
+# S3 (SF3 at start mode 3). The stage as governor_audience leaves it (SJ:game/sf3-ports.md: stage 5 and the
+# point of interest "NEOGI MEETING" at sys (312, 10617)); the ship already in that point's system square,
+# 1500 cells short, so that the jam takes no day (no encounter roll) and course_steer_update flies mode 1
+# with no alignment (SJ:game/sf3-combat.md "The course autopilot"); the captain's eighth item slot holding
+# item 125, the SCEPTRE OF CLOAKING (captain_has_sceptre reads the captain's 16 items); the navigator's bridge
+# level 10, so that the navigation error leaves the waypoint on the point in 94 of 100 rolls
+# (SJ:game/sf3-navigation.md "A course"). NAVIGATE: POINTS OF INTEREST (navmap_draw_pois), SET NEW COURSE
+# (the point), EXIT THIS MENU (course_set_to_poi), SPELLJAM TO DESTINATION; on arrival story_stage5_arrive:
+# stage 6, briefing_show(5) (MISS5: one MORE box, then EXIT; Enter each), the point "NEOGI RAID" at sys
+# (411, 277) added ("Points of interest"); then the map's points again.
+description SF3 story stage 5: the NEOGI MEETING point, a course to it, the arrival with the sceptre, briefing 5, NEOGI RAID
+exe SF3
+args 6384548 3
+nam S3
+field S3.GSF fields.dgroup.story_stage 5
+field S3.GSF fields.game.pois[0].pos.sys_x 312
+field S3.GSF fields.game.pois[0].pos.sys_y 10617
+field S3.GSF fields.game.pois[0].name "NEOGI MEETING"
+field S3.GSF fields.dgroup.ship_obj.pos.sys_x 312
+field S3.GSF fields.dgroup.ship_obj.pos.sys_y 10617
+field S3.GSF fields.dgroup.ship_obj.pos.cell_y -1500
+field S3.SFI fields.party_items[7].id 125
+field S3.PTY trailer.position_level[4] 10
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+# SF3 main stores the start mode (g_start_mode, DGROUP:6648), apply_start_mode clears it
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark navigate
+key f4
+run 1.5s
+key n
+run 2s
+shot map_opened
+key p
+run 1.5s
+shot map_points
+key n
+run 1s
+shot point_selected
+mark course to the point
+key x
+run 1.5s
+key s
+run 3s
+# no shot while the ship turns to the course: the original's picture can be caught mid-present (CP_170 §7 F-7)
+# story_stage5_arrive with the sceptre: g_story_stage (DGROUP:6AF4) 5 -> 6, then briefing_show(5)
+until SF3 word DGROUP:6AF4 == 6 max 40s step 0.5s
+run 2s
+shot briefing
+key enter
+run 2s
+shot briefing_end
+key enter
+run 3s
+shot after_briefing
+mark the new point
+key f4
+run 1.5s
+key n
+run 2s
+key p
+run 1.5s
+shot raid_point
+quit

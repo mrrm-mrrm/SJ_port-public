@@ -1,0 +1,3 @@
+# [DR-1.0.1 #46] app.replay_second_fatal: the det entries' OTC with our type 0 raises a second fatal
+# while the first's exit runs the slots (coding plan CP_46 §4).
+start OTC 0 0 0

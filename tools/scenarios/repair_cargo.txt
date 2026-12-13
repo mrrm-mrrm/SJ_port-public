@@ -1,0 +1,83 @@
+# [DR-1.0.1 #251] TA-1.0.1.8 §8 (C8's oracle sweep; C4:AD-12's pattern): the variant repair_cargo. SF3 on S3 with
+# its hull 4 points down (36 of 40) and its hold as S3 has it: ELM PLANKS, PINE PLANKS (4000 pounds each, wood,
+# which suits the hull) and LIMESTONE BLOCK (SJ:game/sf3-crew.md "REPAIR"). Three REPAIRS:
+# - the first offers 2 points (8000 pounds), and its amount box is left with ESC untouched, which repairs the
+#   default amount (TA-1.0.1.8 AD-13, GD:RL-5); repair_material_consume uses up ELM, and PINE, which moves into
+#   ELM's slot, is skipped (the kept quirk: src/sf3/OVL34.c repair_material_consume);
+# - the second offers the 1 point PINE still gives, taken with Enter (OK), and uses PINE up;
+# - the third finds no wood: "NO REPAIR MATERIAL IN CARGO." (LIMESTONE suits no wooden hull).
+# Then CARGO STATUS on the one row left: SPLIT twice, POOL twice on the same row ("CAN'T POOL CARGO WITH ITSELF."),
+# DROP with OK, EXIT (the hold saved); then SPECIFICATIONS FOR VESSEL, whose HULL bar shows 39 of 40.
+# The run ends there, inside the SHIP menu, with no SAVE (CP_251 F-3, classify cycle 1). Each repair moves the
+# day on by at least 2, and the travel view counts those days once the menu closes: travel_day_update rolls an
+# encounter for each (15-30 % a day, SJ:game/sf3-travel.md), a draw whose place in the stream depends on the
+# frames (TA-1.0.1.8 AD-20). The first recording met a MAN-O-WAR there. Inside the menus no roll decides the path.
+# No key list sends a keypad key (CP_197 §6 R-3): CARGO STATUS's rows are taken at the current one.
+# Both runs use this file: the original's --fast recording and the port's replay; any edit, a comment's
+# included, needs a new recording (CP_197 R-6).
+description SF3 on S3, its hull 4 down: three REPAIRS (ESC on the amount, Enter, no wood left), CARGO STATUS's SPLIT, POOL, DROP, the hull
+exe SF3
+args 6384548 3
+nam S3
+field S3.GSF fields.game.ship.hull 36
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+mark repair
+key f2
+run 1.5s
+shot ship_menu
+key r
+run 2s
+shot repair_amount
+key esc
+run 2s
+shot repaired
+key enter
+run 2s
+key r
+run 2s
+shot repair_rest
+key enter
+run 2s
+shot repaired_rest
+key enter
+run 2s
+key r
+run 2s
+shot no_material
+key enter
+run 2s
+mark cargo status
+key c
+run 2s
+shot cargo
+key s
+run 2s
+shot split
+key s
+run 2s
+shot split_again
+key p
+run 2s
+shot pool_marked
+key p
+run 2s
+shot pool_itself
+key enter
+run 2s
+key d
+run 2s
+shot drop_question
+key o
+run 2s
+shot dropped
+key x
+run 2s
+mark specifications
+key v
+run 3s
+shot specs
+quit

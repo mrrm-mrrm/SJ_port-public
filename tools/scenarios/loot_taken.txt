@@ -1,0 +1,591 @@
+# [DR-1.0.1 #350] TA-1.0.1.11 §8 (AD-15; C4:AD-12's pattern; CP_350 §2 D-4): the sweep's variant loot_taken, the
+# loot with everything taken (loot_snapshot answers NO and EXIT throughout). loot_snapshot's start (its header, its
+# 480 field lines, GRAPPLE, the walk, LOOT, start mode 4), then: TAKE THEIRS? OK, "FLAG TRANSFERED!" OK, the helm and
+# REPLACE both OK, GET SHIP WEAPONS and GET CARGO both TAKE, the gold, and OK to each item; then SAVE CURRENT GAME
+# as P706, whose three files hold what the loot left: the swapped ships, weapons and slots, the installed helm, the
+# crew's split, the cargo, the gold and the items.
+# Two things are set up besides loot_snapshot's: OP.CRG, a copy of the sandbox's DEFAULT.CRG, so that the enemy's
+# hold has three records (no save section rewrites OP.CRG); and the HAMMERSHIP's hull at its full 60, where P705's
+# wreck has 15: below half, the ship we take would burn from the first frame after the loot and roll each frame, and
+# the save would hold those rolls.
+# The first answer waits 7 s and each other one 1.5 s or more: a key sent before a box opens is lost. Four Z keys
+# come first: SF3's tick handler can take one key from under a box, and then takes no other while the loot lasts; no
+# box has a Z (CP_350 §7 F-3). No keypad key (CP_197 §6 R-3). Both runs use this file: the original's --fast recording
+# and the port's replay; any edit, a comment's included, needs a new recording (CP_197 R-6).
+description SF3 on grapple_loot's at_otc snapshot: GRAPPLE, OTC's walk, LOOT, mode 4, everything taken, SAVE
+exe SF3
+args 6384548 3
+nam P705
+copy S3.GSF P705.GSF
+copy S3.PTY P705.PTY
+copy S3.SFI P705.SFI
+copy S3.PTY OPCREW.CRW
+copy DEFAULT.CRG OP.CRG
+collect P706.* DEFAULT.NAM OP.CRG
+field P705.GSF fields.dgroup.wild_event.x 0
+field P705.GSF fields.dgroup.wild_event.y 0
+field P705.GSF fields.dgroup.wild_event.sec 76
+field P705.GSF fields.dgroup.wild_event.ms 835
+field P705.GSF fields.dgroup.wild_event.scan 34
+field P705.GSF fields.dgroup.wild_event.code 103
+field P705.GSF fields.dgroup.enemy_sprite_top 75
+field P705.GSF fields.dgroup.spawn_chance 0
+field P705.GSF fields.dgroup.course_heading 1009
+field P705.GSF fields.dgroup.wild_tick_count 39656
+field P705.GSF fields.dgroup.course_last_dist 8394
+field P705.GSF fields.dgroup.sun_dist 2030
+field P705.GSF fields.dgroup.enemy_dist 222
+field P705.GSF fields.dgroup.ship_obj.pos.x -422
+field P705.GSF fields.dgroup.ship_obj.pos.y 187
+field P705.GSF fields.dgroup.ship_obj.pos.sys_x 729
+field P705.GSF fields.dgroup.ship_obj.pos.sys_y 1895
+field P705.GSF fields.dgroup.ship_obj.heading 697
+field P705.GSF fields.dgroup.enemy_obj.pos.x -642
+field P705.GSF fields.dgroup.enemy_obj.pos.y 220
+field P705.GSF fields.dgroup.enemy_obj.pos.cell_y -200
+field P705.GSF fields.dgroup.enemy_obj.pos.sys_x 729
+field P705.GSF fields.dgroup.enemy_obj.pos.sys_y 1895
+field P705.GSF fields.dgroup.enemy_obj.heading 412
+field P705.GSF fields.dgroup.enemy_obj.size 2160
+field P705.GSF fields.dgroup.debris[0].pos.x -2138
+field P705.GSF fields.dgroup.debris[0].pos.y 16295
+field P705.GSF fields.dgroup.debris[0].alt -52
+field P705.GSF fields.dgroup.debris[1].pos.x -1063
+field P705.GSF fields.dgroup.debris[1].pos.y 18743
+field P705.GSF fields.dgroup.debris[1].alt 51
+field P705.GSF fields.dgroup.debris[2].pos.x -1486
+field P705.GSF fields.dgroup.debris[2].pos.y 6002
+field P705.GSF fields.dgroup.debris[2].alt 70
+field P705.GSF fields.dgroup.debris[2].view 0
+field P705.GSF fields.dgroup.debris[3].pos.x -3072
+field P705.GSF fields.dgroup.debris[3].pos.y 20691
+field P705.GSF fields.dgroup.debris[3].alt -49
+field P705.GSF fields.dgroup.space_dust[0].x 60
+field P705.GSF fields.dgroup.space_dust[0].y 69
+field P705.GSF fields.dgroup.space_dust[0].dx 2
+field P705.GSF fields.dgroup.space_dust[0].dy 3
+field P705.GSF fields.dgroup.space_dust[0].color 41
+field P705.GSF fields.dgroup.space_dust[1].x -28
+field P705.GSF fields.dgroup.space_dust[1].y 69
+field P705.GSF fields.dgroup.space_dust[1].dx -2
+field P705.GSF fields.dgroup.space_dust[1].dy 3
+field P705.GSF fields.dgroup.space_dust[1].color 47
+field P705.GSF fields.dgroup.space_dust[2].x -81
+field P705.GSF fields.dgroup.space_dust[2].y -56
+field P705.GSF fields.dgroup.space_dust[2].dx -3
+field P705.GSF fields.dgroup.space_dust[2].dy -2
+field P705.GSF fields.dgroup.space_dust[2].color 42
+field P705.GSF fields.dgroup.space_dust[3].x -42
+field P705.GSF fields.dgroup.space_dust[3].y 69
+field P705.GSF fields.dgroup.space_dust[3].dx -3
+field P705.GSF fields.dgroup.space_dust[3].dy 3
+field P705.GSF fields.dgroup.space_dust[3].color 46
+field P705.GSF fields.dgroup.space_dust[4].x -35
+field P705.GSF fields.dgroup.space_dust[4].y 69
+field P705.GSF fields.dgroup.space_dust[4].dx -1
+field P705.GSF fields.dgroup.space_dust[4].dy 3
+field P705.GSF fields.dgroup.space_dust[4].color 45
+field P705.GSF fields.dgroup.space_dust[5].x -80
+field P705.GSF fields.dgroup.space_dust[5].y 34
+field P705.GSF fields.dgroup.space_dust[5].dx -2
+field P705.GSF fields.dgroup.space_dust[5].dy 1
+field P705.GSF fields.dgroup.space_dust[5].color 41
+field P705.GSF fields.dgroup.space_dust[6].x -81
+field P705.GSF fields.dgroup.space_dust[6].y -25
+field P705.GSF fields.dgroup.space_dust[6].dx -3
+field P705.GSF fields.dgroup.space_dust[6].dy -1
+field P705.GSF fields.dgroup.space_dust[6].color 45
+field P705.GSF fields.dgroup.space_dust[7].x -80
+field P705.GSF fields.dgroup.space_dust[7].y 41
+field P705.GSF fields.dgroup.space_dust[7].dx -2
+field P705.GSF fields.dgroup.space_dust[7].dy 1
+field P705.GSF fields.dgroup.space_dust[7].color 38
+field P705.GSF fields.dgroup.space_dust[8].x 39
+field P705.GSF fields.dgroup.space_dust[8].y -68
+field P705.GSF fields.dgroup.space_dust[8].dx 1
+field P705.GSF fields.dgroup.space_dust[8].dy -2
+field P705.GSF fields.dgroup.space_dust[8].color 39
+field P705.GSF fields.dgroup.space_dust[9].x 80
+field P705.GSF fields.dgroup.space_dust[9].y 40
+field P705.GSF fields.dgroup.space_dust[9].dx 2
+field P705.GSF fields.dgroup.space_dust[9].dy 1
+field P705.GSF fields.dgroup.space_dust[9].color 42
+field P705.GSF fields.dgroup.space_dust[10].x 63
+field P705.GSF fields.dgroup.space_dust[10].y -69
+field P705.GSF fields.dgroup.space_dust[10].dx 3
+field P705.GSF fields.dgroup.space_dust[10].dy -3
+field P705.GSF fields.dgroup.space_dust[10].color 40
+field P705.GSF fields.dgroup.space_dust[11].x -63
+field P705.GSF fields.dgroup.space_dust[11].y 69
+field P705.GSF fields.dgroup.space_dust[11].dx -3
+field P705.GSF fields.dgroup.space_dust[11].dy 3
+field P705.GSF fields.dgroup.space_dust[11].color 47
+field P705.GSF fields.dgroup.space_dust[12].x 80
+field P705.GSF fields.dgroup.space_dust[12].y 39
+field P705.GSF fields.dgroup.space_dust[12].dx 2
+field P705.GSF fields.dgroup.space_dust[12].dy 1
+field P705.GSF fields.dgroup.space_dust[12].color 39
+field P705.GSF fields.dgroup.space_dust[13].x 80
+field P705.GSF fields.dgroup.space_dust[13].y 31
+field P705.GSF fields.dgroup.space_dust[13].dx 2
+field P705.GSF fields.dgroup.space_dust[13].dy 1
+field P705.GSF fields.dgroup.space_dust[13].color 42
+field P705.GSF fields.dgroup.space_dust[14].x 80
+field P705.GSF fields.dgroup.space_dust[14].y 45
+field P705.GSF fields.dgroup.space_dust[14].dx 2
+field P705.GSF fields.dgroup.space_dust[14].dy 1
+field P705.GSF fields.dgroup.space_dust[14].color 38
+field P705.GSF fields.dgroup.space_dust[15].x -74
+field P705.GSF fields.dgroup.space_dust[15].y 68
+field P705.GSF fields.dgroup.space_dust[15].dx -1
+field P705.GSF fields.dgroup.space_dust[15].dy 1
+field P705.GSF fields.dgroup.space_dust[15].color 40
+field P705.GSF fields.dgroup.space_dust[16].x 80
+field P705.GSF fields.dgroup.space_dust[16].y 51
+field P705.GSF fields.dgroup.space_dust[16].dx 2
+field P705.GSF fields.dgroup.space_dust[16].dy 1
+field P705.GSF fields.dgroup.space_dust[16].color 45
+field P705.GSF fields.dgroup.space_dust[17].x 60
+field P705.GSF fields.dgroup.space_dust[17].y -69
+field P705.GSF fields.dgroup.space_dust[17].dx 2
+field P705.GSF fields.dgroup.space_dust[17].dy -3
+field P705.GSF fields.dgroup.space_dust[17].color 38
+field P705.GSF fields.dgroup.space_dust[18].x -80
+field P705.GSF fields.dgroup.space_dust[18].y 28
+field P705.GSF fields.dgroup.space_dust[18].dx -2
+field P705.GSF fields.dgroup.space_dust[18].dy 1
+field P705.GSF fields.dgroup.space_dust[18].color 38
+field P705.GSF fields.dgroup.space_dust[19].x 32
+field P705.GSF fields.dgroup.space_dust[19].y 69
+field P705.GSF fields.dgroup.space_dust[19].dx 1
+field P705.GSF fields.dgroup.space_dust[19].dy 3
+field P705.GSF fields.dgroup.space_dust[19].color 39
+field P705.GSF fields.dgroup.space_dust[20].x -81
+field P705.GSF fields.dgroup.space_dust[20].y 26
+field P705.GSF fields.dgroup.space_dust[20].dx -3
+field P705.GSF fields.dgroup.space_dust[20].dy 1
+field P705.GSF fields.dgroup.space_dust[20].color 43
+field P705.GSF fields.dgroup.space_dust[21].x 19
+field P705.GSF fields.dgroup.space_dust[21].y -69
+field P705.GSF fields.dgroup.space_dust[21].dx 1
+field P705.GSF fields.dgroup.space_dust[21].dy -3
+field P705.GSF fields.dgroup.space_dust[21].color 40
+field P705.GSF fields.dgroup.space_dust[22].x 30
+field P705.GSF fields.dgroup.space_dust[22].y -69
+field P705.GSF fields.dgroup.space_dust[22].dx 3
+field P705.GSF fields.dgroup.space_dust[22].dy -3
+field P705.GSF fields.dgroup.space_dust[22].color 38
+field P705.GSF fields.dgroup.space_dust[23].x -80
+field P705.GSF fields.dgroup.space_dust[23].y -48
+field P705.GSF fields.dgroup.space_dust[23].dx -2
+field P705.GSF fields.dgroup.space_dust[23].dy -1
+field P705.GSF fields.dgroup.space_dust[23].color 46
+field P705.GSF fields.dgroup.space_dust[24].x 38
+field P705.GSF fields.dgroup.space_dust[24].y 68
+field P705.GSF fields.dgroup.space_dust[24].dx 1
+field P705.GSF fields.dgroup.space_dust[24].dy 2
+field P705.GSF fields.dgroup.space_dust[24].color 42
+field P705.GSF fields.dgroup.space_dust[25].x -21
+field P705.GSF fields.dgroup.space_dust[25].y 69
+field P705.GSF fields.dgroup.space_dust[25].dx -1
+field P705.GSF fields.dgroup.space_dust[25].dy 3
+field P705.GSF fields.dgroup.space_dust[25].color 43
+field P705.GSF fields.dgroup.space_dust[26].x -20
+field P705.GSF fields.dgroup.space_dust[26].y 68
+field P705.GSF fields.dgroup.space_dust[26].dx -1
+field P705.GSF fields.dgroup.space_dust[26].dy 2
+field P705.GSF fields.dgroup.space_dust[26].color 41
+field P705.GSF fields.dgroup.space_dust[27].x -81
+field P705.GSF fields.dgroup.space_dust[27].y -56
+field P705.GSF fields.dgroup.space_dust[27].dx -3
+field P705.GSF fields.dgroup.space_dust[27].dy -2
+field P705.GSF fields.dgroup.space_dust[27].color 38
+field P705.GSF fields.dgroup.space_dust[28].x -81
+field P705.GSF fields.dgroup.space_dust[28].y 66
+field P705.GSF fields.dgroup.space_dust[28].dx -3
+field P705.GSF fields.dgroup.space_dust[28].dy 3
+field P705.GSF fields.dgroup.space_dust[28].color 42
+field P705.GSF fields.dgroup.space_dust[29].x -81
+field P705.GSF fields.dgroup.space_dust[29].y -31
+field P705.GSF fields.dgroup.space_dust[29].dx -3
+field P705.GSF fields.dgroup.space_dust[29].dy -1
+field P705.GSF fields.dgroup.space_dust[29].color 45
+field P705.GSF fields.dgroup.jam_streaks[0].x -68
+field P705.GSF fields.dgroup.jam_streaks[0].y -17
+field P705.GSF fields.dgroup.jam_streaks[0].dx -4
+field P705.GSF fields.dgroup.jam_streaks[0].dy -1
+field P705.GSF fields.dgroup.jam_streaks[0].len 7
+field P705.GSF fields.dgroup.jam_streaks[0].color 36
+field P705.GSF fields.dgroup.jam_streaks[1].x -14
+field P705.GSF fields.dgroup.jam_streaks[1].y 14
+field P705.GSF fields.dgroup.jam_streaks[1].dx -1
+field P705.GSF fields.dgroup.jam_streaks[1].dy 1
+field P705.GSF fields.dgroup.jam_streaks[1].len 5
+field P705.GSF fields.dgroup.jam_streaks[1].color 39
+field P705.GSF fields.dgroup.jam_streaks[2].x -78
+field P705.GSF fields.dgroup.jam_streaks[2].y 26
+field P705.GSF fields.dgroup.jam_streaks[2].dx -3
+field P705.GSF fields.dgroup.jam_streaks[2].dy 1
+field P705.GSF fields.dgroup.jam_streaks[2].len 11
+field P705.GSF fields.dgroup.jam_streaks[2].color 44
+field P705.GSF fields.dgroup.jam_streaks[3].x 18
+field P705.GSF fields.dgroup.jam_streaks[3].y -6
+field P705.GSF fields.dgroup.jam_streaks[3].dx 3
+field P705.GSF fields.dgroup.jam_streaks[3].dy -1
+field P705.GSF fields.dgroup.jam_streaks[3].len 1
+field P705.GSF fields.dgroup.jam_streaks[3].color 47
+field P705.GSF fields.dgroup.jam_streaks[4].x -7
+field P705.GSF fields.dgroup.jam_streaks[4].y -7
+field P705.GSF fields.dgroup.jam_streaks[4].dx -1
+field P705.GSF fields.dgroup.jam_streaks[4].dy -1
+field P705.GSF fields.dgroup.jam_streaks[4].len 2
+field P705.GSF fields.dgroup.jam_streaks[4].color 41
+field P705.GSF fields.dgroup.jam_streaks[5].x 30
+field P705.GSF fields.dgroup.jam_streaks[5].y 60
+field P705.GSF fields.dgroup.jam_streaks[5].dx 1
+field P705.GSF fields.dgroup.jam_streaks[5].dy 2
+field P705.GSF fields.dgroup.jam_streaks[5].len 13
+field P705.GSF fields.dgroup.jam_streaks[5].color 47
+field P705.GSF fields.dgroup.jam_streaks[6].x 12
+field P705.GSF fields.dgroup.jam_streaks[6].y 12
+field P705.GSF fields.dgroup.jam_streaks[6].dx 1
+field P705.GSF fields.dgroup.jam_streaks[6].dy 1
+field P705.GSF fields.dgroup.jam_streaks[6].len 4
+field P705.GSF fields.dgroup.jam_streaks[6].color 37
+field P705.GSF fields.dgroup.jam_streaks[7].x 8
+field P705.GSF fields.dgroup.jam_streaks[7].y -8
+field P705.GSF fields.dgroup.jam_streaks[7].dx 1
+field P705.GSF fields.dgroup.jam_streaks[7].dy -1
+field P705.GSF fields.dgroup.jam_streaks[7].len 2
+field P705.GSF fields.dgroup.jam_streaks[7].color 46
+field P705.GSF fields.dgroup.jam_streaks[8].x 18
+field P705.GSF fields.dgroup.jam_streaks[8].y -54
+field P705.GSF fields.dgroup.jam_streaks[8].dx 1
+field P705.GSF fields.dgroup.jam_streaks[8].dy -3
+field P705.GSF fields.dgroup.jam_streaks[8].len 7
+field P705.GSF fields.dgroup.jam_streaks[8].color 32
+field P705.GSF fields.dgroup.jam_streaks[9].x -25
+field P705.GSF fields.dgroup.jam_streaks[9].y 5
+field P705.GSF fields.dgroup.jam_streaks[9].dx -5
+field P705.GSF fields.dgroup.jam_streaks[9].dy 1
+field P705.GSF fields.dgroup.jam_streaks[9].len 1
+field P705.GSF fields.dgroup.jam_streaks[9].color 35
+field P705.GSF fields.dgroup.jam_streaks[10].x 45
+field P705.GSF fields.dgroup.jam_streaks[10].y 45
+field P705.GSF fields.dgroup.jam_streaks[10].dx 1
+field P705.GSF fields.dgroup.jam_streaks[10].dy 1
+field P705.GSF fields.dgroup.jam_streaks[10].len 21
+field P705.GSF fields.dgroup.jam_streaks[10].color 39
+field P705.GSF fields.dgroup.jam_streaks[11].x 16
+field P705.GSF fields.dgroup.jam_streaks[11].y -48
+field P705.GSF fields.dgroup.jam_streaks[11].dx 1
+field P705.GSF fields.dgroup.jam_streaks[11].dy -3
+field P705.GSF fields.dgroup.jam_streaks[11].len 6
+field P705.GSF fields.dgroup.jam_streaks[11].color 33
+field P705.GSF fields.dgroup.jam_streaks[12].x -6
+field P705.GSF fields.dgroup.jam_streaks[12].y 6
+field P705.GSF fields.dgroup.jam_streaks[12].dx -1
+field P705.GSF fields.dgroup.jam_streaks[12].dy 1
+field P705.GSF fields.dgroup.jam_streaks[12].len 1
+field P705.GSF fields.dgroup.jam_streaks[12].color 35
+field P705.GSF fields.dgroup.jam_streaks[13].x -33
+field P705.GSF fields.dgroup.jam_streaks[13].y 66
+field P705.GSF fields.dgroup.jam_streaks[13].dx -1
+field P705.GSF fields.dgroup.jam_streaks[13].dy 2
+field P705.GSF fields.dgroup.jam_streaks[13].len 15
+field P705.GSF fields.dgroup.jam_streaks[13].color 38
+field P705.GSF fields.dgroup.jam_streaks[14].x 34
+field P705.GSF fields.dgroup.jam_streaks[14].y -17
+field P705.GSF fields.dgroup.jam_streaks[14].dx 2
+field P705.GSF fields.dgroup.jam_streaks[14].dy -1
+field P705.GSF fields.dgroup.jam_streaks[14].len 7
+field P705.GSF fields.dgroup.jam_streaks[14].color 44
+field P705.GSF fields.dgroup.jam_streaks[15].x -12
+field P705.GSF fields.dgroup.jam_streaks[15].y -12
+field P705.GSF fields.dgroup.jam_streaks[15].dx -1
+field P705.GSF fields.dgroup.jam_streaks[15].dy -1
+field P705.GSF fields.dgroup.jam_streaks[15].len 4
+field P705.GSF fields.dgroup.jam_streaks[15].color 34
+field P705.GSF fields.dgroup.jam_streaks[16].x 61
+field P705.GSF fields.dgroup.jam_streaks[16].y -61
+field P705.GSF fields.dgroup.jam_streaks[16].dx 1
+field P705.GSF fields.dgroup.jam_streaks[16].dy -1
+field P705.GSF fields.dgroup.jam_streaks[16].len 29
+field P705.GSF fields.dgroup.jam_streaks[16].color 37
+field P705.GSF fields.dgroup.jam_streaks[17].x -16
+field P705.GSF fields.dgroup.jam_streaks[17].y -8
+field P705.GSF fields.dgroup.jam_streaks[17].dx -2
+field P705.GSF fields.dgroup.jam_streaks[17].dy -1
+field P705.GSF fields.dgroup.jam_streaks[17].len 2
+field P705.GSF fields.dgroup.jam_streaks[17].color 43
+field P705.GSF fields.dgroup.jam_streaks[18].x -65
+field P705.GSF fields.dgroup.jam_streaks[18].y -65
+field P705.GSF fields.dgroup.jam_streaks[18].dx -1
+field P705.GSF fields.dgroup.jam_streaks[18].dy -1
+field P705.GSF fields.dgroup.jam_streaks[18].len 31
+field P705.GSF fields.dgroup.jam_streaks[18].color 45
+field P705.GSF fields.dgroup.jam_streaks[19].x 13
+field P705.GSF fields.dgroup.jam_streaks[19].y -65
+field P705.GSF fields.dgroup.jam_streaks[19].dx 1
+field P705.GSF fields.dgroup.jam_streaks[19].dy -5
+field P705.GSF fields.dgroup.jam_streaks[19].len 5
+field P705.GSF fields.dgroup.jam_streaks[19].color 33
+field P705.GSF fields.dgroup.day 4
+field P705.GSF fields.dgroup.minute 4
+field P705.GSF fields.dgroup.second 55
+field P705.GSF fields.dgroup.frame_count 3453
+field P705.GSF fields.dgroup.route[0].sys_x 62
+field P705.GSF fields.dgroup.route[0].sys_y 10240
+field P705.GSF fields.dgroup.route[1].sys_x 62
+field P705.GSF fields.dgroup.route[1].sys_y 10240
+field P705.GSF fields.dgroup.destination_name "H\x27CATHA"
+field P705.GSF fields.dgroup.route_legs 1
+field P705.GSF fields.dgroup.travel_song 2
+field P705.GSF fields.dgroup.enemy_present 1
+field P705.GSF fields.dgroup.combat_state 1
+field P705.GSF fields.dgroup.gui_event_pending 0
+field P705.GSF fields.dgroup.jam_mode 4
+field P705.GSF fields.dgroup.enemy_ship_type 6
+field P705.GSF fields.game.eta_hours 11
+field P705.GSF fields.game.eta_days 17
+field P705.GSF fields.game.hostility_start 35
+field P705.GSF fields.game.enemy_morale -22
+field P705.GSF fields.game.enemy_hull 15
+field P705.GSF fields.game.air_day 4
+field P705.GSF fields.game.asteroid_day 4
+field P705.GSF fields.game.encounter_day 4
+field P705.GSF fields.game.course_to_planet 1
+field P705.GSF fields.game.log_depth 1
+field P705.GSF fields.game.enemy_bearing 299
+field P705.GSF fields.game.encounter_hull 40
+field P705.GSF fields.game.speed_frame 2924
+field P705.GSF fields.game.helm_frame 3453
+field P705.GSF fields.game.enemy_helm_frame 3448
+field P705.GSF fields.game.enemy_tactic_time 3449
+field P705.GSF fields.game.ship.air 102
+field P705.GSF fields.game.ship.weapons "6886:03d6"
+field P705.GSF fields.game.enemy_crew_hp[34] -10
+field P705.GSF fields.game.weapons[0].flags 192
+field P705.GSF fields.game.weapons[1].flags 192
+field P705.GSF fields.game.weapons[2].flags 192
+field P705.GSF fields.game.enemy.tonnage 60
+field P705.GSF fields.game.enemy.length 250
+field P705.GSF fields.game.enemy.width 25
+field P705.GSF fields.game.enemy.cargo_capacity 36
+field P705.GSF fields.game.enemy.unknown_0c "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000083c4026a009ae00f000083c402c746fe0000ff7608ff7606168d8606fe50ff76fe0ee868f083c40a168d8676ff50ff76fe1e68e308168d46a4509af332000083c40e168d46a4506a0f6a026a029aab06490683c40a1e68f8086a0f6a046a029a"
+field P705.GSF fields.game.enemy.hull 15
+field P705.GSF fields.game.enemy.hull_max 60
+field P705.GSF fields.game.enemy.slots[0].x 2
+field P705.GSF fields.game.enemy.slots[0].y 3
+field P705.GSF fields.game.enemy.slots[0].crew 5
+field P705.GSF fields.game.enemy.slots[0].unknown_b 19
+field P705.GSF fields.game.enemy.slots[0].unknown_d 154
+field P705.GSF fields.game.enemy.slots[1].x -2
+field P705.GSF fields.game.enemy.slots[1].y -4
+field P705.GSF fields.game.enemy.slots[1].crew 5
+field P705.GSF fields.game.enemy.slots[1].unknown_b 19
+field P705.GSF fields.game.enemy.slots[1].unknown_d 106
+field P705.GSF fields.game.enemy.slots[2].x 3
+field P705.GSF fields.game.enemy.slots[2].y 3
+field P705.GSF fields.game.enemy.slots[2].crew 4
+field P705.GSF fields.game.enemy.slots[2].unknown_b 19
+field P705.GSF fields.game.enemy.slots[2].unknown_d 46
+field P705.GSF fields.game.enemy.slots[3].unknown_d 196
+field P705.GSF fields.game.enemy.slots[4].unknown_d 6
+field P705.GSF fields.game.enemy.slots[5].unknown_d 117
+field P705.GSF fields.game.enemy.slots[6].unknown_d 61
+field P705.GSF fields.game.enemy.slots[7].unknown_d 242
+field P705.GSF fields.game.enemy.slots[8].unknown_d 3
+field P705.GSF fields.game.enemy.slots[9].unknown_d 255
+field P705.GSF fields.game.enemy.maneuver_base 3
+field P705.GSF fields.game.enemy.unknown_165 "0000e9"
+field P705.GSF fields.game.enemy.weapons "6886:0ac4"
+field P705.GSF fields.game.enemy.name "SHARK OF THE VOID"
+field P705.GSF fields.game.enemy.type 6
+field P705.GSF fields.game.enemy.crew_min 24
+field P705.GSF fields.game.enemy.crew_max 60
+field P705.GSF fields.game.enemy.air_quality 3
+field P705.GSF fields.game.enemy.maneuver 5
+field P705.GSF fields.game.enemy.speed 3
+field P705.GSF fields.game.enemy.landing 1
+field P705.GSF fields.game.enemy.ram_type 1
+field P705.GSF fields.game.enemy.gunnery 6
+field P705.GSF fields.game.enemy.hull_material 1
+field P705.GSF fields.game.enemy.picture 5
+field P705.GSF fields.game.enemy_weapons[0].damage_sm.sides 4
+field P705.GSF fields.game.enemy_weapons[0].damage_sm.count 2
+field P705.GSF fields.game.enemy_weapons[0].damage_l.sides 10
+field P705.GSF fields.game.enemy_weapons[0].damage_l.count 2
+field P705.GSF fields.game.enemy_weapons[0].range[0] 500
+field P705.GSF fields.game.enemy_weapons[0].range[1] 1000
+field P705.GSF fields.game.enemy_weapons[0].range[2] 1500
+field P705.GSF fields.game.enemy_weapons[0].weight 4
+field P705.GSF fields.game.enemy_weapons[0].flags 128
+field P705.GSF fields.game.enemy_weapons[0].id 55
+field P705.GSF fields.game.enemy_weapons[0].price 1000
+field P705.GSF fields.game.enemy_weapons[0].ship_hit 16
+field P705.GSF fields.game.enemy_weapons[0].attacks 1
+field P705.GSF fields.game.enemy_weapons[0].reload 10
+field P705.GSF fields.game.enemy_weapons[0].fired_sec -10
+field P705.GSF fields.game.enemy_weapons[0].fired_min -10
+field P705.GSF fields.game.enemy_weapons[0].unknown_3f 1
+field P705.GSF fields.game.enemy_weapons[0].charges 1
+field P705.GSF fields.game.enemy_weapons[0].quantity 1
+field P705.GSF fields.game.enemy_weapons[0].type 10
+field P705.GSF fields.game.enemy_weapons[0].use 32
+field P705.GSF fields.game.enemy_weapons[0].ac_magic 2
+field P705.GSF fields.game.enemy_weapons[0].durability 2
+field P705.GSF fields.game.enemy_weapons[0].name "HEAVY CATAPULT"
+field P705.GSF fields.game.enemy_weapons[0].generic_name "HEAVY CATAPULT"
+field P705.GSF fields.game.enemy_weapons[1].damage_sm.sides 4
+field P705.GSF fields.game.enemy_weapons[1].damage_sm.count 2
+field P705.GSF fields.game.enemy_weapons[1].damage_l.sides 10
+field P705.GSF fields.game.enemy_weapons[1].damage_l.count 2
+field P705.GSF fields.game.enemy_weapons[1].range[0] 500
+field P705.GSF fields.game.enemy_weapons[1].range[1] 1000
+field P705.GSF fields.game.enemy_weapons[1].range[2] 1500
+field P705.GSF fields.game.enemy_weapons[1].weight 4
+field P705.GSF fields.game.enemy_weapons[1].flags 128
+field P705.GSF fields.game.enemy_weapons[1].id 55
+field P705.GSF fields.game.enemy_weapons[1].price 1000
+field P705.GSF fields.game.enemy_weapons[1].ship_hit 16
+field P705.GSF fields.game.enemy_weapons[1].attacks 1
+field P705.GSF fields.game.enemy_weapons[1].reload 10
+field P705.GSF fields.game.enemy_weapons[1].fired_sec -10
+field P705.GSF fields.game.enemy_weapons[1].fired_min -10
+field P705.GSF fields.game.enemy_weapons[1].unknown_3f 1
+field P705.GSF fields.game.enemy_weapons[1].charges 1
+field P705.GSF fields.game.enemy_weapons[1].quantity 1
+field P705.GSF fields.game.enemy_weapons[1].type 10
+field P705.GSF fields.game.enemy_weapons[1].use 32
+field P705.GSF fields.game.enemy_weapons[1].ac_magic 2
+field P705.GSF fields.game.enemy_weapons[1].durability 2
+field P705.GSF fields.game.enemy_weapons[1].name "HEAVY CATAPULT"
+field P705.GSF fields.game.enemy_weapons[1].generic_name "HEAVY CATAPULT"
+field P705.GSF fields.game.enemy_weapons[2].damage_sm.sides 4
+field P705.GSF fields.game.enemy_weapons[2].damage_sm.count 2
+field P705.GSF fields.game.enemy_weapons[2].damage_sm.bonus 2
+field P705.GSF fields.game.enemy_weapons[2].damage_l.sides 10
+field P705.GSF fields.game.enemy_weapons[2].damage_l.count 3
+field P705.GSF fields.game.enemy_weapons[2].range[0] 500
+field P705.GSF fields.game.enemy_weapons[2].range[1] 1000
+field P705.GSF fields.game.enemy_weapons[2].range[2] 1000
+field P705.GSF fields.game.enemy_weapons[2].weight 4
+field P705.GSF fields.game.enemy_weapons[2].flags 128
+field P705.GSF fields.game.enemy_weapons[2].id 52
+field P705.GSF fields.game.enemy_weapons[2].price 800
+field P705.GSF fields.game.enemy_weapons[2].ship_hit 17
+field P705.GSF fields.game.enemy_weapons[2].attacks 1
+field P705.GSF fields.game.enemy_weapons[2].reload 15
+field P705.GSF fields.game.enemy_weapons[2].fired_sec -10
+field P705.GSF fields.game.enemy_weapons[2].fired_min -10
+field P705.GSF fields.game.enemy_weapons[2].unknown_3f 1
+field P705.GSF fields.game.enemy_weapons[2].charges 1
+field P705.GSF fields.game.enemy_weapons[2].quantity 1
+field P705.GSF fields.game.enemy_weapons[2].type 10
+field P705.GSF fields.game.enemy_weapons[2].use 128
+field P705.GSF fields.game.enemy_weapons[2].ac_magic 2
+field P705.GSF fields.game.enemy_weapons[2].durability 2
+field P705.GSF fields.game.enemy_weapons[2].name "HEAVY BALLISTA"
+field P705.GSF fields.game.enemy_weapons[2].generic_name "HEAVY BALLISTA"
+field P705.GSF fields.game.weapon_blink 2
+field P705.GSF fields.game.enemy_badly_damaged 1
+field P705.GSF fields.game.grapple_lines 5
+field P705.GSF fields.game.fire_arc 1
+field P705.GSF fields.game.enemy_fire_arc 3
+field P705.GSF fields.game.enemy_tactic 6
+field P705.GSF fields.game.enemy_type 6
+field P705.GSF fields.game.enemy_speed 3
+field P705.GSF fields.game.enemy_maneuver 5
+field P705.GSF fields.heading_dot.x 191
+field P705.GSF fields.heading_dot.y 43
+field P705.GSF fields.nav_blink_tick 33750
+field P705.GSF fields.enemy_crew.enemy_gold 2000
+field P705.PTY header.encounter_crew 40
+field P705.GSF fields.game.enemy_hull 60
+field P705.GSF fields.game.enemy.hull 60
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+mark grapple
+key g
+until-exe OTC max 30s step 0.25s
+mark otc
+# no enemy crew: the walk panel (g_combat_phase, OTC DGROUP:3D11, 32h)
+until OTC DGROUP:3D11 == 0x32 max 20s step 0.25s
+run 4s
+mark loot
+key l
+until-exe SF3 max 20s step 0.25s
+mark sf3 mode 4
+until SF3 word DGROUP:6648 == 4 max 20s step 0.25s
+run 1s
+key z
+run 1s
+key z
+run 1s
+key z
+run 1s
+key z
+run 1.5s
+shot take_ship
+# "You have a GALLEON, they have a HAMMERSHIP, TAKE THEIRS?" OK
+key o
+run 2s
+shot transferred
+# "FLAG TRANSFERED!" OK
+key o
+run 2s
+shot take_helm
+# "YOU HAVE A MAJOR HELM, THEY HAVE A MINOR HELM, TAKE?" OK (theirs is now our old ship's)
+key o
+run 2s
+shot replace_helm
+# "REPLACE YOUR MAJOR HELM WITH THE MINOR HELM?" OK
+key o
+run 2s
+shot get_weapons
+# GET SHIP WEAPONS: TAKE (T), the highlighted first row
+key t
+run 2s
+shot get_cargo
+# GET CARGO: TAKE
+key t
+run 2s
+shot gold
+# "YOU FIND 2000 GOLD!" OK
+key o
+run 2s
+shot item
+# "YOU FIND A ...! KEEP IT?" OK, for up to 7 items (1-5 and EASY's 0-2); O is no key of the combat panel
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 1.5s
+key o
+run 2s
+shot looted
+mark save
+key f1
+run 1.5s
+key s
+run 3s
+key f
+run 1s
+ctrl x
+type p706
+run 1s
+key enter
+run 1s
+key o
+run 6s
+shot saved
+quit

@@ -1,0 +1,36 @@
+# P7.01 scenario "play": SJ, the intro skipped with Space, PLAY GAME with the sandbox's captain
+# (TESTER): the copy-protection prompt, where a dummy word is typed (never an answer: the user
+# allowed this on 2026-10-29), Enter, OK; then SJ execs SF3 ("6384548 3", start mode 3: the
+# save that DEFAULT.NAM names, S3 here) and the scenario ends at SF3's bow view. The runner
+# takes no screenshot and no memory dump from the moment STR.DAT is opened until SF3 runs.
+description SJ PLAY GAME, the copy-protection prompt answered with a dummy word, the exec of SF3 (mode 3)
+exe SJ
+nam S3
+copyprot dummy
+# [DR-1.0.1 #170] TA-1.0.1.6 §8, §4.9 (C4:AD-12's pattern): SJ_decomp's play with this collect header; no
+# step changed. Both runs use this file: the original's --fast recording and the port's replay, which
+# leaves out the steps after `key p` up to the exec (GD:PD-8's cut).
+collect DEFAULT.* CREW.PIM PORT*.ROL CAPLOG.*
+run 3s
+key space
+run 2s
+key space
+run 2s
+key space
+until SJ word DGROUP:2C84 >= 30 max 60s step 0.5s
+shot title_menu
+mark play game
+key p
+run 4s
+mark dummy word
+type xxxx
+run 1s
+key enter
+run 1s
+key o
+until-exe SF3 max 40s step 0.5s
+until SF3 word DGROUP:6648 == 3 max 20s step 0.5s
+until SF3 word DGROUP:6648 == 0 max 40s step 0.5s
+run 2s
+shot bow_view
+quit
